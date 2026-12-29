@@ -1,0 +1,177 @@
+{% extends "base_administrador.html" %}
+
+{% block titulo %}
+    Gestión de horarios | Academic Hub
+{% endblock %}
+
+{% block contenido %}
+
+    <a class="enlace-volver"
+       href="{{ url_for('horarios.administrador', anio=anio) }}">
+
+        ← Volver a horarios
+
+    </a>
+
+    {% if modo == "crear" %}
+
+        <h1>Nuevo horario</h1>
+
+    {% else %}
+
+        <h1>Editar horario</h1>
+
+    {% endif %}
+
+    <p>Ciclo lectivo: {{ anio }}</p>
+
+    <form method="POST"
+          class="formulario-dashboard"
+          id="formularioHorario">
+
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <div class="campo">
+
+            <label for="id_asignacion">
+                Curso, materia y profesor
+            </label>
+
+            <select name="id_asignacion"
+                    id="id_asignacion" required>
+
+                <option value="">
+                    Seleccionar asignación
+                </option>
+
+                {% for asignacion in asignaciones %}
+
+                    <option value="{{ asignacion.id_asignacion }}"
+
+                        {% if datos.get('id_asignacion') | string
+                            == asignacion.id_asignacion | string %}
+
+                            selected
+
+                        {% endif %}>
+
+                        {{ asignacion.curso }}°
+                        {{ asignacion.division }} -
+                        {{ asignacion.materia }} -
+                        {{ asignacion.profesor }}
+
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+        <div class="campo">
+
+            <label for="dia">Día de cursada</label>
+
+            <select name="dia" id="dia" required>
+
+                <option value="">Seleccionar día</option>
+
+                {% for dia in dias %}
+
+                    <option value="{{ dia }}"
+                        {% if datos.get('dia') == dia %}
+                            selected
+                        {% endif %}>
+
+                        {{ dia }}
+
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+        <div class="campos-horario">
+
+            <div class="campo">
+
+                <label for="hora_inicio">Hora de inicio</label>
+
+                <input type="time"
+                       name="hora_inicio"
+                       id="hora_inicio"
+                       value="{{ datos.get('hora_inicio', '') }}"
+                       required>
+
+            </div>
+
+            <div class="campo">
+
+                <label for="hora_fin">Hora de finalización</label>
+
+                <input type="time"
+                       name="hora_fin"
+                       id="hora_fin"
+                       value="{{ datos.get('hora_fin', '') }}"
+                       required>
+
+            </div>
+
+        </div>
+
+        <div class="campo">
+
+            <label for="aula">Aula</label>
+
+            <input type="text"
+                   name="aula"
+                   id="aula"
+                   value="{{ datos.get('aula') or '' }}"
+                   placeholder="Ejemplo: Aula 12"
+                   required>
+
+        </div>
+
+        <p class="ayuda-campo">
+
+            El sistema comprobará automáticamente
+            si existen superposiciones con otros horarios.
+
+        </p>
+
+        <div class="acciones-formulario">
+
+            <button type="submit">
+
+                {% if modo == "crear" %}
+
+                    Crear horario
+
+                {% else %}
+
+                    Guardar cambios
+
+                {% endif %}
+
+            </button>
+
+            <a class="boton-secundario"
+               href="{{ url_for('horarios.administrador', anio=anio) }}">
+
+                Cancelar
+
+            </a>
+
+        </div>
+
+    </form>
+
+    <script defer
+            src="{{ url_for('static', filename='js/horarios.js') }}">
+    </script>
+
+{% endblock %}

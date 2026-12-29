@@ -1,0 +1,279 @@
+{% extends plantilla_base %}
+
+{% block titulo %}
+    Estadísticas | Academic Hub
+{% endblock %}
+
+{% block contenido %}
+
+    <h1>
+
+        {% if rol == "Estudiante" %}
+
+            Mi rendimiento académico
+
+        {% elif rol == "Profesor" %}
+
+            Rendimiento de mis cursos
+
+        {% else %}
+
+            Estadísticas institucionales
+
+        {% endif %}
+
+    </h1>
+
+    <p>
+        Consultá los indicadores y gráficos
+        del rendimiento académico.
+    </p>
+
+
+    <!-- FILTRO DEL CICLO LECTIVO -->
+
+    <form method="GET" class="filtro">
+
+        <label for="anio">Ciclo lectivo</label>
+
+        <select name="anio" id="anio">
+
+            {% for ciclo in ciclos %}
+
+                <option value="{{ ciclo.anio }}"
+                    {% if ciclo.anio == anio %}
+                        selected
+                    {% endif %}>
+
+                    {{ ciclo.anio }}
+
+                </option>
+
+            {% endfor %}
+
+        </select>
+
+        <button type="submit">
+            Consultar estadísticas
+        </button>
+
+    </form>
+
+
+    <!-- INDICADORES PRINCIPALES -->
+
+    <section class="indicadores-estadisticas">
+
+        <article class="tarjeta indicador-estadistica">
+
+            <h2>Promedio general</h2>
+
+            <div class="numero-promedio">
+
+                {{ datos.calificaciones.promedio
+                   if datos.calificaciones.promedio is not none
+                   else "-" }}
+
+            </div>
+
+            <p>Escala de 1 a 10</p>
+
+        </article>
+
+
+        <article class="tarjeta indicador-estadistica">
+
+            <h2>Asistencia</h2>
+
+            <div class="numero-promedio">
+
+                {% if datos.asistencias.porcentaje is not none %}
+
+                    {{ datos.asistencias.porcentaje }}%
+
+                {% else %}
+
+                    -
+
+                {% endif %}
+
+            </div>
+
+            <p>Presentes y llegadas tarde</p>
+
+        </article>
+
+
+        <article class="tarjeta indicador-estadistica">
+
+            <h2>Trabajos entregados</h2>
+
+            <div class="numero-promedio">
+
+                {{ datos.trabajos.entregados
+                   + datos.trabajos.revisados }}
+
+                /
+
+                {{ datos.trabajos.total }}
+
+            </div>
+
+            <p>Incluye los trabajos revisados</p>
+
+        </article>
+
+
+        <article class="tarjeta indicador-estadistica">
+
+            <h2>Calificaciones aprobadas</h2>
+
+            <div class="numero-promedio">
+
+                {{ datos.calificaciones.aprobadas }}
+
+                /
+
+                {{ datos.calificaciones.total }}
+
+            </div>
+
+            <p>Notas iguales o superiores a 6</p>
+
+        </article>
+
+    </section>
+
+
+    <!-- GRAFICOS GENERALES -->
+
+    <section class="grilla-estadisticas">
+
+        <article class="tarjeta tarjeta-grafico">
+
+            <h2>Promedio por materia</h2>
+
+            <p>Rendimiento académico por asignatura.</p>
+
+            <div id="graficoMaterias"
+                 class="contenedor-grafico"></div>
+
+        </article>
+
+
+        <article class="tarjeta tarjeta-grafico">
+
+            <h2>Evolución de calificaciones</h2>
+
+            <p>Promedio mensual de las evaluaciones.</p>
+
+            <div id="graficoEvolucion"
+                 class="contenedor-grafico"></div>
+
+        </article>
+
+
+        <article class="tarjeta tarjeta-grafico">
+
+            <h2>Distribución de asistencias</h2>
+
+            <p>Estados de asistencia registrados.</p>
+
+            <div id="graficoAsistencias"
+                 class="contenedor-grafico"></div>
+
+        </article>
+
+
+        <article class="tarjeta tarjeta-grafico">
+
+            <h2>Estado de trabajos prácticos</h2>
+
+            <p>Seguimiento de las entregas.</p>
+
+            <div id="graficoTrabajos"
+                 class="contenedor-grafico"></div>
+
+        </article>
+
+
+        <!-- PROFESOR Y ADMINISTRADOR -->
+
+        {% if rol != "Estudiante" %}
+
+            <article class="tarjeta tarjeta-grafico">
+
+                <h2>Rendimiento por curso</h2>
+
+                <p>Promedio de las calificaciones por curso.</p>
+
+                <div id="graficoCursos"
+                     class="contenedor-grafico"></div>
+
+            </article>
+
+
+            <article class="tarjeta tarjeta-grafico">
+
+                <h2>Resultados de evaluaciones</h2>
+
+                <p>
+                    Distribución de calificaciones
+                    aprobadas y desaprobadas.
+                </p>
+
+                <div id="graficoAprobacion"
+                     class="contenedor-grafico"></div>
+
+            </article>
+
+        {% endif %}
+
+
+        <!-- ADMINISTRADOR -->
+
+        {% if rol == "Administrador" %}
+
+            <article class="tarjeta tarjeta-grafico">
+
+                <h2>Estudiantes por especialidad</h2>
+
+                <p>Distribución de estudiantes inscriptos.</p>
+
+                <div id="graficoEspecialidades"
+                     class="contenedor-grafico"></div>
+
+            </article>
+
+
+            <article class="tarjeta tarjeta-grafico">
+
+                <h2>Inscripciones por año</h2>
+
+                <p>Historial de todos los ciclos lectivos.</p>
+
+                <div id="graficoInscripciones"
+                     class="contenedor-grafico"></div>
+
+            </article>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- DATOS DE MYSQL PARA JAVASCRIPT -->
+
+    <script type="application/json"
+            id="datosEstadisticas">
+
+        {{ graficos | tojson }}
+
+    </script>
+
+
+    <script defer
+            src="{{ url_for('static', filename='js/estadisticas.js') }}">
+    </script>
+
+{% endblock %}

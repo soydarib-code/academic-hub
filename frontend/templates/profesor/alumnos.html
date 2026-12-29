@@ -1,0 +1,83 @@
+{% extends "base_profesor.html" %}
+
+{% block titulo %}
+    Mis estudiantes | Academic Hub
+{% endblock %}
+
+{% block contenido %}
+
+    <h1>Mis estudiantes</h1>
+
+    <form method="GET" class="filtro">
+
+        <input type="hidden" name="anio" value="{{ anio }}">
+
+        <label for="id_asignacion">Curso y materia</label>
+
+        <select name="id_asignacion"
+                id="id_asignacion" required>
+
+            <option value="">Seleccionar curso</option>
+
+            {% for asignacion in asignaciones %}
+
+                <option value="{{ asignacion.id_asignacion }}"
+                    {% if asignacion.id_asignacion == id_asignacion %}
+                        selected
+                    {% endif %}>
+
+                    {{ asignacion.materia }} -
+                    {{ asignacion.curso }}°
+                    {{ asignacion.division }}
+
+                </option>
+
+            {% endfor %}
+
+        </select>
+
+        <button type="submit">Consultar</button>
+
+    </form>
+
+    <div class="tabla-responsive">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Apellido</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for alumno in alumnos %}
+
+                    <tr>
+                        <td>{{ alumno.id_estudiante }}</td>
+                        <td>{{ alumno.nombre }}</td>
+                        <td>{{ alumno.apellido }}</td>
+                    </tr>
+
+                {% else %}
+
+                    <tr>
+                        <td colspan="3">
+                            Seleccioná un curso con estudiantes.
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+{% endblock %}

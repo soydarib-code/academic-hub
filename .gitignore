@@ -1,0 +1,35 @@
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_USER=root
+DB_PASSWORD="Lorosurfmesa2508."
+DB_NAME=academic_hub
+
+# Variables de entorno privadas
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Entornos virtuales
+venv/
+.venv/
+
+# Copias de seguridad
+*.bak
+backups/
+respaldos_estadisticas/
+respaldos_perfiles/
+respaldos_diseno/
+respaldos_seguridad/
+
+# Registros
+*.log
+
+# Archivos temporales del sistema
+.DS_Store
+Thumbs.db

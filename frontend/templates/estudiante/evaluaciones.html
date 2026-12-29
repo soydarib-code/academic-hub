@@ -1,0 +1,76 @@
+{% extends "base_estudiante.html" %}
+
+{% block titulo %}
+    Evaluaciones | Academic Hub
+{% endblock %}
+
+{% block contenido %}
+
+    <h1>Mis evaluaciones</h1>
+
+    <form method="GET" class="filtro">
+
+        <label for="anio">Ciclo lectivo</label>
+
+        <select name="anio" id="anio">
+
+            {% for ciclo in [2024, 2025, 2026] %}
+
+                <option value="{{ ciclo }}"
+                    {% if ciclo == anio %}selected{% endif %}>
+                    {{ ciclo }}
+                </option>
+
+            {% endfor %}
+
+        </select>
+
+        <button type="submit">Consultar</button>
+
+    </form>
+
+    <div class="tabla-responsive">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Materia</th>
+                    <th>Evaluación</th>
+                    <th>Descripción</th>
+                    <th>Tipo</th>
+                    <th>Fecha</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for evaluacion in evaluaciones %}
+
+                    <tr>
+                        <td>{{ evaluacion.materia }}</td>
+                        <td>{{ evaluacion.titulo }}</td>
+                        <td>{{ evaluacion.descripcion or "-" }}</td>
+                        <td>{{ evaluacion.tipo }}</td>
+                        <td>{{ evaluacion.fecha }}</td>
+                    </tr>
+
+                {% else %}
+
+                    <tr>
+                        <td colspan="5">
+                            No hay evaluaciones registradas.
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "componentes/portal.html" %}
+
+{% set nombre_portal = "estudiante" %}
+
+{% set inicio_portal = "estudiante" %}
+
+{% set endpoint_perfil = "perfiles.estudiante" %}
+
+{% set navegacion = [
+
+    (
+        "General",
+
+        [
+            ("estudiante", "Inicio", "inicio", {}),
+
+            ("estadisticas.estudiante",
+             "Estadísticas", "estadisticas", {})
+        ]
+    ),
+
+    (
+        "Mi actividad académica",
+
+        [
+            ("estudiante_notas",
+             "Calificaciones", "evaluacion", {}),
+
+            ("estudiante_promedios",
+             "Promedios", "estadisticas", {}),
+
+            ("estudiante_horarios",
+             "Horarios", "calendario", {}),
+
+            ("estudiante_asistencias",
+             "Asistencias", "asistencia", {}),
+
+            ("estudiante_trabajos",
+             "Trabajos prácticos", "libro", {}),
+
+            ("entregas.estudiante",
+             "Mis entregas", "entregas", {}),
+
+            ("estudiante_evaluaciones",
+             "Evaluaciones", "materias", {})
+        ]
+    ),
+
+    (
+        "Configuración",
+
+        [
+            ("perfiles.estudiante",
+             "Mi perfil", "perfil", {})
+        ]
+    )
+
+] %}

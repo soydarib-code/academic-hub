@@ -1,0 +1,105 @@
+{% extends "base_profesor.html" %}
+
+{% block titulo %}
+    Calificaciones | Academic Hub
+{% endblock %}
+
+{% block contenido %}
+
+    <h1>Calificaciones</h1>
+
+    <form method="GET" class="filtro">
+
+        <input type="hidden" name="anio" value="{{ anio }}">
+
+        <label for="id_asignacion">Curso y materia</label>
+
+        <select name="id_asignacion"
+                id="id_asignacion" required>
+
+            <option value="">Seleccionar curso</option>
+
+            {% for asignacion in asignaciones %}
+
+                <option value="{{ asignacion.id_asignacion }}"
+                    {% if asignacion.id_asignacion == id_asignacion %}
+                        selected
+                    {% endif %}>
+
+                    {{ asignacion.materia }} -
+                    {{ asignacion.curso }}°
+                    {{ asignacion.division }}
+
+                </option>
+
+            {% endfor %}
+
+        </select>
+
+        <button type="submit">Consultar</button>
+
+    </form>
+
+    <div class="tabla-responsive">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Estudiante</th>
+                    <th>Evaluación</th>
+                    <th>Nota</th>
+                    <th>Acciones</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for nota in notas %}
+
+                    <tr>
+
+                        <td>
+                            {{ nota.nombre }}
+                            {{ nota.apellido }}
+                        </td>
+
+                        <td>{{ nota.evaluacion }}</td>
+
+                        <td>{{ nota.nota }}</td>
+
+                        <td>
+
+                            <a class="boton"
+                               href="{{ url_for(
+                               'profesor_modificar_nota',
+                               id_calificacion=nota.id_calificacion
+                               ) }}">
+
+                                Modificar
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                {% else %}
+
+                    <tr>
+                        <td colspan="4">
+                            No hay calificaciones para mostrar.
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+{% endblock %}

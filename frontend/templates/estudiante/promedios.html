@@ -1,0 +1,47 @@
+{% extends "base_estudiante.html" %}
+
+{% block titulo %}
+    Promedios | Academic Hub
+{% endblock %}
+
+{% block contenido %}
+
+    <h1>Mis promedios</h1>
+
+    <section class="tarjetas-dashboard">
+
+        {% for promedio in promedios %}
+
+            <article class="tarjeta">
+
+                <h2>{{ promedio.materia }}</h2>
+
+                <div class="numero-promedio">
+                    {{ promedio.promedio }}
+                </div>
+
+                {% if promedio.promedio >= 7 %}
+
+                    <span class="aprobado">
+                        Promedio suficiente
+                    </span>
+
+                {% else %}
+
+                    <span class="desaprobado">
+                        Promedio inferior a 7
+                    </span>
+
+                {% endif %}
+
+            </article>
+
+        {% else %}
+
+            <p>No hay promedios disponibles.</p>
+
+        {% endfor %}
+
+    </section>
+
+{% endblock %}

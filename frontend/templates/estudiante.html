@@ -1,0 +1,116 @@
+{% extends "base_estudiante.html" %}
+
+{% block titulo %}
+    Inicio | Academic Hub
+{% endblock %}
+
+{% block contenido %}
+
+    <h1>
+
+        Bienvenido/a, {{ estudiante.nombre }}
+        {{ estudiante.apellido }}
+
+    </h1>
+
+    <p>Consultá y organizá tu información académica.</p>
+
+    <section class="tarjetas-dashboard">
+
+        <a class="tarjeta"
+           href="{{ url_for('estudiante_notas') }}">
+
+            <h2>Mis calificaciones</h2>
+
+            <p>Consultá tus notas y evaluaciones.</p>
+
+        </a>
+
+        <a class="tarjeta"
+           href="{{ url_for('estudiante_promedios') }}">
+
+            <h2>Mis promedios</h2>
+
+            <p>Visualizá tu rendimiento académico.</p>
+
+        </a>
+
+        <a class="tarjeta"
+           href="{{ url_for('estudiante_horarios') }}">
+
+            <h2>Mis horarios</h2>
+
+            <p>Consultá tus horarios de cursada.</p>
+
+        </a>
+
+        <a class="tarjeta"
+           href="{{ url_for('estudiante_asistencias') }}">
+
+            <h2>Mis asistencias</h2>
+
+            <p>Revisá tu registro de asistencia.</p>
+
+        </a>
+
+        <a class="tarjeta"
+           href="{{ url_for('estudiante_trabajos') }}">
+
+            <h2>Mis trabajos</h2>
+
+            <p>Consultá las actividades asignadas.</p>
+
+        </a>
+
+        <a class="tarjeta"
+           href="{{ url_for('entregas.estudiante') }}">
+
+            <h2>Mis entregas</h2>
+
+            <p>
+
+                Entregá tus trabajos y consultá
+                su estado de revisión.
+
+            </p>
+
+        </a>
+
+        <a class="tarjeta"
+           href="{{ url_for('estudiante_evaluaciones') }}">
+
+            <h2>Mis evaluaciones</h2>
+
+            <p>Consultá las fechas de evaluación.</p>
+
+        </a>
+
+    
+        <a class="tarjeta"
+           href="{{ url_for('estadisticas.estudiante') }}">
+
+            <h2>Estadísticas</h2>
+
+            <p>
+                Consultá los indicadores
+                del rendimiento académico.
+            </p>
+
+        </a>
+
+    
+        <a class="tarjeta"
+           href="{{ url_for('perfiles.estudiante') }}">
+
+            <h2>Mi perfil</h2>
+
+            <p>
+                Consultá tus datos personales
+                y configurá tu cuenta.
+            </p>
+
+        </a>
+
+    </section>
+
+{% endblock %}

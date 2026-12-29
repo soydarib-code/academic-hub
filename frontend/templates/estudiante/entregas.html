@@ -1,0 +1,311 @@
+{% extends "base_estudiante.html" %}
+
+{% block titulo %}
+    Mis entregas | Academic Hub
+{% endblock %}
+
+{% block contenido %}
+
+    <h1>Mis entregas</h1>
+
+    <p>
+        Entregá tus trabajos prácticos y consultá
+        su estado de revisión.
+    </p>
+
+
+    <!-- MENSAJES -->
+
+    {% for categoria, mensaje in get_flashed_messages(with_categories=true) %}
+
+        <div class="mensaje-resultado mensaje-{{ categoria }}"
+             role="status">
+
+            {{ mensaje }}
+
+        </div>
+
+    {% endfor %}
+
+
+    <!-- CICLO LECTIVO -->
+
+    <form method="GET" class="filtro">
+
+        <label for="anio">Ciclo lectivo</label>
+
+        <select name="anio" id="anio">
+
+            {% for ciclo in ciclos %}
+
+                <option value="{{ ciclo.anio }}"
+                    {% if ciclo.anio == anio %}selected{% endif %}>
+
+                    {{ ciclo.anio }}
+
+                </option>
+
+            {% endfor %}
+
+        </select>
+
+        <button type="submit">
+            Consultar
+        </button>
+
+    </form>
+
+
+    <!-- RESUMEN DE ENTREGAS -->
+
+    <section class="resumen-entregas">
+
+        <article class="tarjeta resumen-total">
+
+            <h2>Trabajos</h2>
+
+            <div class="numero-promedio">
+                {{ resumen.total }}
+            </div>
+
+        </article>
+
+        <article class="tarjeta resumen-pendiente">
+
+            <h2>Pendientes</h2>
+
+            <div class="numero-promedio">
+                {{ resumen.pendientes }}
+            </div>
+
+        </article>
+
+        <article class="tarjeta resumen-entregado">
+
+            <h2>Entregados</h2>
+
+            <div class="numero-promedio">
+                {{ resumen.entregados }}
+            </div>
+
+        </article>
+
+        <article class="tarjeta resumen-revisado">
+
+            <h2>Revisados</h2>
+
+            <div class="numero-promedio">
+                {{ resumen.revisados }}
+            </div>
+
+        </article>
+
+    </section>
+
+
+    <!-- FILTRO POR ESTADO -->
+
+    <div class="barra-entregas">
+
+        <h2>Trabajos asignados</h2>
+
+        <select id="filtroEntregas"
+                aria-label="Filtrar trabajos por estado">
+
+            <option value="todos">Todos los trabajos</option>
+
+            <option value="Pendiente">Pendientes</option>
+
+            <option value="Entregado">Entregados</option>
+
+            <option value="Revisado">Revisados</option>
+
+        </select>
+
+    </div>
+
+
+    <!-- TARJETAS DE TRABAJOS -->
+
+    <section class="lista-entregas">
+
+        {% for trabajo in trabajos %}
+
+            <article class="tarjeta tarjeta-entrega"
+                     data-estado="{{ trabajo.estado_visual }}">
+
+                <div class="encabezado-entrega">
+
+                    <span class="materia-entrega">
+                        {{ trabajo.materia }}
+                    </span>
+
+                    <span class="estado-entrega estado-{{ trabajo.estado_visual | lower }}">
+
+                        {{ trabajo.estado_visual }}
+
+                    </span>
+
+                </div>
+
+                <h2>{{ trabajo.titulo }}</h2>
+
+                <p>{{ trabajo.descripcion or "Sin descripción" }}</p>
+
+                <div class="fechas-entrega">
+
+                    <p>
+
+                        <strong>Publicado:</strong>
+
+                        {{ trabajo.fecha_publicacion }}
+
+                    </p>
+
+                    <p>
+
+                        <strong>Fecha límite:</strong>
+
+                        {{ trabajo.fecha_limite }}
+
+                    </p>
+
+                    {% if trabajo.fecha_entregada %}
+
+                        <p>
+
+                            <strong>Fecha de entrega:</strong>
+
+                            {{ trabajo.fecha_entregada }}
+
+                        </p>
+
+                    {% endif %}
+
+                </div>
+
+                {% if trabajo.fuera_de_termino %}
+
+                    <span class="entrega-tardia">
+
+                        Entregado fuera de término
+
+                    </span>
+
+                {% endif %}
+
+
+                {% if trabajo.enlace_seguro %}
+
+                    <div class="enlace-entregado">
+
+                        <a href="{{ trabajo.enlace_seguro }}"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            Abrir trabajo entregado
+
+                        </a>
+
+                    </div>
+
+                {% endif %}
+
+
+                {% if trabajo.fecha_revision %}
+
+                    <div class="entrega-revisada">
+
+                        <strong>Trabajo revisado</strong>
+
+                        <p>
+                            Fecha de revisión:
+                            {{ trabajo.fecha_revision }}
+                        </p>
+
+                    </div>
+
+                {% else %}
+
+                    <form method="POST"
+                          class="formulario-entrega"
+                          action="{{ url_for(
+                              'entregas.guardar',
+                              id_tarea=trabajo.id_tarea,
+                              anio=anio
+                          ) }}">
+
+                        <input type="hidden"
+                               name="csrf_token"
+                               value="{{ csrf_token() }}">
+
+                        <div class="campo">
+
+                            <label for="enlace_{{ trabajo.id_tarea }}">
+
+                                Enlace de tu trabajo
+
+                            </label>
+
+                            <input type="url"
+                                   name="enlace"
+                                   id="enlace_{{ trabajo.id_tarea }}"
+                                   placeholder="https://..."
+                                   value="{{ trabajo.enlace_seguro or '' }}"
+                                   maxlength="2048"
+                                   required>
+
+                            <small class="ayuda-campo">
+
+                                Podés utilizar un enlace de Google Drive,
+                                GitHub u otra plataforma que permita
+                                compartir tu trabajo con el profesor.
+
+                            </small>
+
+                        </div>
+
+                        <button type="submit">
+
+                            {% if trabajo.enlace_seguro %}
+
+                                Actualizar entrega
+
+                            {% else %}
+
+                                Realizar entrega
+
+                            {% endif %}
+
+                        </button>
+
+                    </form>
+
+                {% endif %}
+
+            </article>
+
+        {% else %}
+
+            <article class="tarjeta">
+
+                <p>No hay trabajos prácticos disponibles.</p>
+
+            </article>
+
+        {% endfor %}
+
+    </section>
+
+    <p id="sinEntregas" hidden>
+
+        No hay trabajos con el estado seleccionado.
+
+    </p>
+
+
+    <script defer
+            src="{{ url_for('static', filename='js/entregas.js') }}">
+    </script>
+
+{% endblock %}

@@ -1,0 +1,405 @@
+{% extends "base_profesor.html" %}
+
+{% block titulo %}
+    Gestión de entregas | Academic Hub
+{% endblock %}
+
+{% block contenido %}
+
+    <h1>Gestión de entregas</h1>
+
+    <p>
+
+        Consultá los trabajos entregados por tus estudiantes
+        y registrá su revisión.
+
+    </p>
+
+
+    <!-- MENSAJES -->
+
+    {% for categoria, mensaje in get_flashed_messages(with_categories=true) %}
+
+        <div class="mensaje-resultado mensaje-{{ categoria }}"
+             role="status">
+
+            {{ mensaje }}
+
+        </div>
+
+    {% endfor %}
+
+
+    <!-- CICLO LECTIVO -->
+
+    <form method="GET" class="filtro">
+
+        <label for="anio">Ciclo lectivo</label>
+
+        <select name="anio" id="anio">
+
+            {% for ciclo in ciclos %}
+
+                <option value="{{ ciclo.anio }}"
+                    {% if ciclo.anio == anio %}selected{% endif %}>
+
+                    {{ ciclo.anio }}
+
+                </option>
+
+            {% endfor %}
+
+        </select>
+
+        <button type="submit">
+
+            Cambiar ciclo
+
+        </button>
+
+    </form>
+
+
+    <!-- SELECCION DEL TRABAJO -->
+
+    <form method="GET" class="formulario-dashboard">
+
+        <input type="hidden"
+               name="anio"
+               value="{{ anio }}">
+
+        <div class="campo">
+
+            <label for="id_tarea">
+
+                Trabajo práctico
+
+            </label>
+
+            <select name="id_tarea"
+                    id="id_tarea"
+                    required>
+
+                <option value="">
+
+                    Seleccionar trabajo práctico
+
+                </option>
+
+                {% for tarea in trabajos %}
+
+                    <option value="{{ tarea.id_tarea }}"
+
+                        {% if tarea.id_tarea == id_tarea %}
+                            selected
+                        {% endif %}>
+
+                        {{ tarea.curso }}°
+                        {{ tarea.division }} -
+                        {{ tarea.materia }} -
+                        {{ tarea.titulo }}
+
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+        <button type="submit">
+
+            Consultar entregas
+
+        </button>
+
+    </form>
+
+
+    {% if trabajo %}
+
+        <!-- INFORMACION DEL TRABAJO -->
+
+        <article class="tarjeta informacion-trabajo">
+
+            <p class="materia-entrega">
+
+                {{ trabajo.materia }} -
+                {{ trabajo.curso }}°
+                {{ trabajo.division }}
+
+            </p>
+
+            <h2>{{ trabajo.titulo }}</h2>
+
+            <p>{{ trabajo.descripcion }}</p>
+
+            <p>
+
+                <strong>Fecha límite:</strong>
+
+                {{ trabajo.fecha_limite }}
+
+            </p>
+
+        </article>
+
+
+        <!-- RESUMEN -->
+
+        <section class="resumen-entregas">
+
+            <article class="tarjeta resumen-total">
+
+                <h2>Estudiantes</h2>
+
+                <div class="numero-promedio">
+
+                    {{ resumen.total }}
+
+                </div>
+
+            </article>
+
+            <article class="tarjeta resumen-pendiente">
+
+                <h2>Pendientes</h2>
+
+                <div class="numero-promedio">
+
+                    {{ resumen.pendientes }}
+
+                </div>
+
+            </article>
+
+            <article class="tarjeta resumen-entregado">
+
+                <h2>Entregados</h2>
+
+                <div class="numero-promedio">
+
+                    {{ resumen.entregados }}
+
+                </div>
+
+            </article>
+
+            <article class="tarjeta resumen-revisado">
+
+                <h2>Revisados</h2>
+
+                <div class="numero-promedio">
+
+                    {{ resumen.revisados }}
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- FILTROS -->
+
+        <div class="barra-entregas">
+
+            <h2>Entregas de estudiantes</h2>
+
+            <select id="filtroEntregas"
+                    aria-label="Filtrar entregas por estado">
+
+                <option value="todos">Todos</option>
+
+                <option value="Pendiente">Pendientes</option>
+
+                <option value="Entregado">Entregados</option>
+
+                <option value="Revisado">Revisados</option>
+
+            </select>
+
+        </div>
+
+
+        <!-- TABLA DE ENTREGAS -->
+
+        <div class="tabla-responsive contenedor-tabla-entregas">
+
+            <table class="tabla-entregas">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Estudiante</th>
+
+                        <th>Estado</th>
+
+                        <th>Fecha de entrega</th>
+
+                        <th>Trabajo</th>
+
+                        <th>Acciones</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for alumno in alumnos %}
+
+                        <tr data-estado="{{ alumno.estado_visual }}">
+
+                            <td data-label="Estudiante">
+
+                                {{ alumno.apellido }},
+                                {{ alumno.nombre }}
+
+                            </td>
+
+                            <td data-label="Estado">
+
+                                <span class="estado-entrega estado-{{ alumno.estado_visual | lower }}">
+
+                                    {{ alumno.estado_visual }}
+
+                                </span>
+
+                                {% if alumno.fuera_de_termino %}
+
+                                    <span class="entrega-tardia">
+
+                                        Fuera de término
+
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td data-label="Fecha de entrega">
+
+                                {{ alumno.fecha_entregada or "-" }}
+
+                            </td>
+
+                            <td data-label="Trabajo">
+
+                                {% if alumno.enlace_seguro %}
+
+                                    <a class="boton-editar"
+                                       href="{{ alumno.enlace_seguro }}"
+                                       target="_blank"
+                                       rel="noopener noreferrer">
+
+                                        Abrir trabajo
+
+                                    </a>
+
+                                {% else %}
+
+                                    Sin enlace
+
+                                {% endif %}
+
+                            </td>
+
+                            <td data-label="Acciones">
+
+                                {% if alumno.fecha_revision %}
+
+                                    <span class="estado-entrega estado-revisado">
+
+                                        Revisado
+
+                                    </span>
+
+                                    <p class="fecha-revision">
+
+                                        {{ alumno.fecha_revision }}
+
+                                    </p>
+
+                                {% elif alumno.enlace_seguro and alumno.id_entrega %}
+
+                                    <form method="POST"
+                                          class="formulario-accion formulario-revision"
+                                          action="{{ url_for(
+                                              'entregas.revisar',
+                                              id_entrega=alumno.id_entrega,
+                                              id_tarea=id_tarea,
+                                              anio=anio
+                                          ) }}">
+
+                                        <input type="hidden"
+                                               name="csrf_token"
+                                               value="{{ csrf_token() }}">
+
+                                        <button type="submit"
+                                                class="boton-revisar">
+
+                                            Marcar revisado
+
+                                        </button>
+
+                                    </form>
+
+                                {% else %}
+
+                                    -
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                    {% else %}
+
+                        <tr>
+
+                            <td colspan="5">
+
+                                No hay estudiantes inscriptos.
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <p id="sinEntregas" hidden>
+
+            No se encontraron entregas con ese estado.
+
+        </p>
+
+    {% else %}
+
+        <article class="tarjeta">
+
+            <p>
+
+                Seleccioná un trabajo práctico
+                para consultar las entregas.
+
+            </p>
+
+        </article>
+
+    {% endif %}
+
+
+    <script defer
+            src="{{ url_for('static', filename='js/entregas.js') }}">
+    </script>
+
+{% endblock %}

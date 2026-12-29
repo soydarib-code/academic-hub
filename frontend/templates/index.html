@@ -1,0 +1,410 @@
+{% from "componentes/iconos.html" import icono %}
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Academic Hub, plataforma de gestión y organización académica.">
+
+    <title>Academic Hub | Gestión académica</title>
+
+    <link rel="icon"
+          type="image/svg+xml"
+          href="{{ url_for('static', filename='img/logo.svg') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/sistema-diseno.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/acceso.css') }}">
+
+</head>
+
+<body class="pagina-acceso pagina-inicio">
+
+    <header class="header-acceso">
+
+        <div class="contenedor-acceso encabezado-acceso">
+
+            <a href="{{ url_for('inicio') }}"
+               class="marca-acceso">
+
+                <img src="{{ url_for('static', filename='img/logo.svg') }}"
+                     alt="">
+
+                <div>
+
+                    <strong>Academic Hub</strong>
+
+                    <span>Gestión académica</span>
+
+                </div>
+
+            </a>
+
+            <nav aria-label="Navegación principal">
+
+                <a href="#plataforma"
+                   class="enlace-header">
+
+                    Plataforma
+
+                </a>
+
+                <a href="#portales"
+                   class="enlace-header">
+
+                    Portales
+
+                </a>
+
+                <a href="{{ url_for('login') }}"
+                   class="boton-acceso">
+
+                    Iniciar sesión
+
+                </a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- HERO PRINCIPAL -->
+
+        <section class="hero-acceso">
+
+            <div class="contenedor-acceso hero-contenido">
+
+                <div class="hero-texto">
+
+                    <span class="etiqueta-acceso">
+
+                        Plataforma educativa
+
+                    </span>
+
+                    <h1>
+
+                        Aprendé.
+                        <br>
+
+                        Organizá.
+                        <br>
+
+                        <span>Conectá.</span>
+
+                    </h1>
+
+                    <p>
+
+                        Toda tu información académica
+                        en un único lugar. Gestioná tus
+                        actividades, consultá tus horarios
+                        y acompañá tu recorrido educativo
+                        con Academic Hub.
+
+                    </p>
+
+                    <div class="hero-acciones">
+
+                        <a href="{{ url_for('login') }}"
+                           class="boton-acceso">
+
+                            Acceder a la plataforma
+
+                            {{ icono('flecha') }}
+
+                        </a>
+
+                        <a href="#plataforma"
+                           class="boton-acceso-secundario">
+
+                            Conocer más
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ILUSTRACIONES EDUCATIVAS -->
+
+                <div class="hero-ilustraciones"
+                     aria-hidden="true">
+
+                    <div class="ilustracion-central">
+
+                        <img src="{{ url_for('static', filename='img/logo.svg') }}"
+                             alt="">
+
+                    </div>
+
+                    <div class="ilustracion-flotante flotante-1">
+
+                        {{ icono('mochila') }}
+
+                    </div>
+
+                    <div class="ilustracion-flotante flotante-2">
+
+                        {{ icono('materias') }}
+
+                    </div>
+
+                    <div class="ilustracion-flotante flotante-3">
+
+                        {{ icono('diploma') }}
+
+                    </div>
+
+                    <div class="ilustracion-flotante flotante-4">
+
+                        {{ icono('globo') }}
+
+                    </div>
+
+                    <div class="ilustracion-flotante flotante-5">
+
+                        {{ icono('laboratorio') }}
+
+                    </div>
+
+                    <div class="ilustracion-flotante flotante-6">
+
+                        {{ icono('virtual') }}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PRESENTACION -->
+
+        <section id="plataforma"
+                 class="seccion-presentacion">
+
+            <div class="contenedor-acceso">
+
+                <div class="titulo-seccion-acceso">
+
+                    <span class="etiqueta-acceso">
+
+                        Academic Hub
+
+                    </span>
+
+                    <h2>
+
+                        La educación, más conectada.
+
+                    </h2>
+
+                    <p>
+
+                        Una plataforma diseñada para facilitar
+                        la organización y la comunicación
+                        académica de toda la institución.
+
+                    </p>
+
+                </div>
+
+                <div class="grilla-presentacion">
+
+                    <article class="tarjeta-presentacion">
+
+                        {{ icono('calendario') }}
+
+                        <h3>Organización académica</h3>
+
+                        <p>
+
+                            Consultá horarios, fechas de
+                            evaluaciones y actividades
+                            programadas.
+
+                        </p>
+
+                    </article>
+
+                    <article class="tarjeta-presentacion">
+
+                        {{ icono('diploma') }}
+
+                        <h3>Rendimiento académico</h3>
+
+                        <p>
+
+                            Visualizá calificaciones, promedios
+                            y estadísticas de desempeño.
+
+                        </p>
+
+                    </article>
+
+                    <article class="tarjeta-presentacion">
+
+                        {{ icono('virtual') }}
+
+                        <h3>Trabajos y entregas</h3>
+
+                        <p>
+
+                            Organizá los trabajos prácticos
+                            y consultá el estado de las entregas.
+
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PORTALES -->
+
+        <section id="portales"
+                 class="seccion-portales">
+
+            <div class="contenedor-acceso">
+
+                <div class="titulo-seccion-acceso">
+
+                    <span class="etiqueta-acceso">
+
+                        Un espacio para cada usuario
+
+                    </span>
+
+                    <h2>Nuestros portales</h2>
+
+                </div>
+
+                <div class="grilla-presentacion">
+
+                    <article class="tarjeta-portal-acceso">
+
+                        {{ icono('mochila') }}
+
+                        <h3>Estudiantes</h3>
+
+                        <p>
+
+                            Consultá tus notas, asistencias,
+                            horarios y trabajos prácticos.
+
+                        </p>
+
+                        <a href="{{ url_for('login') }}">
+
+                            Acceder
+
+                            {{ icono('flecha') }}
+
+                        </a>
+
+                    </article>
+
+                    <article class="tarjeta-portal-acceso">
+
+                        {{ icono('diploma') }}
+
+                        <h3>Profesores</h3>
+
+                        <p>
+
+                            Administrá tus cursos, registrá
+                            asistencias y cargá calificaciones.
+
+                        </p>
+
+                        <a href="{{ url_for('login') }}">
+
+                            Acceder
+
+                            {{ icono('flecha') }}
+
+                        </a>
+
+                    </article>
+
+                    <article class="tarjeta-portal-acceso">
+
+                        {{ icono('cursos') }}
+
+                        <h3>Administradores</h3>
+
+                        <p>
+
+                            Gestioná los registros, usuarios
+                            y la organización institucional.
+
+                        </p>
+
+                        <a href="{{ url_for('login') }}">
+
+                            Acceder
+
+                            {{ icono('flecha') }}
+
+                        </a>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer class="footer-acceso">
+
+        <div class="contenedor-acceso">
+
+            <div class="marca-footer">
+
+                <img src="{{ url_for('static', filename='img/logo.svg') }}"
+                     alt="">
+
+                <div>
+
+                    <strong>Academic Hub</strong>
+
+                    <p>Sistema de gestión académica</p>
+
+                </div>
+
+            </div>
+
+            <p>Academic Hub · Proyecto educativo</p>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>

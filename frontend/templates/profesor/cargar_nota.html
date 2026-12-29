@@ -1,0 +1,134 @@
+{% extends "base_profesor.html" %}
+
+{% block titulo %}
+    Cargar calificación | Academic Hub
+{% endblock %}
+
+{% block contenido %}
+
+    <h1>Cargar calificación</h1>
+
+    {% for mensaje in get_flashed_messages() %}
+
+        <div class="mensaje-resultado">
+            {{ mensaje }}
+        </div>
+
+    {% endfor %}
+
+    <form method="GET" class="filtro">
+
+        <input type="hidden" name="anio" value="{{ anio }}">
+
+        <label for="id_asignacion">Curso y materia</label>
+
+        <select name="id_asignacion"
+                id="id_asignacion" required>
+
+            <option value="">Seleccionar curso</option>
+
+            {% for asignacion in asignaciones %}
+
+                <option value="{{ asignacion.id_asignacion }}"
+                    {% if asignacion.id_asignacion == id_asignacion %}
+                        selected
+                    {% endif %}>
+
+                    {{ asignacion.materia }} -
+                    {{ asignacion.curso }}°
+                    {{ asignacion.division }}
+
+                </option>
+
+            {% endfor %}
+
+        </select>
+
+        <button type="submit">Seleccionar</button>
+
+    </form>
+
+    {% if alumnos and evaluaciones %}
+
+        <form method="POST" class="formulario-dashboard"
+              action="{{ url_for('profesor_cargar_nota',
+              anio=anio, id_asignacion=id_asignacion) }}">
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <div class="campo">
+
+                <label for="id_inscripcion">Estudiante</label>
+
+                <select name="id_inscripcion"
+                        id="id_inscripcion" required>
+
+                    {% for alumno in alumnos %}
+
+                        <option value="{{ alumno.id_inscripcion }}">
+                            {{ alumno.apellido }},
+                            {{ alumno.nombre }}
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <div class="campo">
+
+                <label for="id_evaluacion">Evaluación</label>
+
+                <select name="id_evaluacion"
+                        id="id_evaluacion" required>
+
+                    {% for evaluacion in evaluaciones %}
+
+                        <option value="{{ evaluacion.id_evaluacion }}">
+                            {{ evaluacion.titulo }}
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <div class="campo">
+
+                <label for="nota">Calificación</label>
+
+                <input type="number"
+                       name="nota"
+                       id="nota"
+                       min="1"
+                       max="10"
+                       step="0.01"
+                       required>
+
+            </div>
+
+            <div class="campo">
+
+                <label for="observaciones">Observaciones</label>
+
+                <textarea name="observaciones"
+                          id="observaciones"
+                          maxlength="255"></textarea>
+
+            </div>
+
+            <button type="submit">Guardar calificación</button>
+
+        </form>
+
+    {% else %}
+
+        <p>Seleccioná un curso que tenga alumnos y evaluaciones.</p>
+
+    {% endif %}
+
+{% endblock %}

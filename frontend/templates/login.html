@@ -1,0 +1,258 @@
+{% from "componentes/iconos.html" import icono %}
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Iniciar sesión | Academic Hub</title>
+
+    <link rel="icon"
+          type="image/svg+xml"
+          href="{{ url_for('static', filename='img/logo.svg') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/sistema-diseno.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/acceso.css') }}">
+
+</head>
+
+<body class="pagina-acceso pagina-login">
+
+    <main class="login-layout">
+
+        <!-- PANEL ILUSTRADO -->
+
+        <section class="login-ilustracion">
+
+            <a href="{{ url_for('inicio') }}"
+               class="marca-acceso marca-login">
+
+                <img src="{{ url_for('static', filename='img/logo.svg') }}"
+                     alt="">
+
+                <div>
+
+                    <strong>Academic Hub</strong>
+
+                    <span>Gestión académica</span>
+
+                </div>
+
+            </a>
+
+            <div class="login-mensaje">
+
+                <div class="login-iconos"
+                     aria-hidden="true">
+
+                    {{ icono('mochila') }}
+
+                    {{ icono('diploma') }}
+
+                    {{ icono('materias') }}
+
+                    {{ icono('globo') }}
+
+                    {{ icono('laboratorio') }}
+
+                    {{ icono('virtual') }}
+
+                </div>
+
+                <h1>
+
+                    Tu educación.
+                    <br>
+
+                    Tu organización.
+                    <br>
+
+                    <span>Tu espacio.</span>
+
+                </h1>
+
+                <p>
+
+                    Conectá con tu comunidad educativa
+                    y accedé a toda tu información
+                    académica en un único lugar.
+
+                </p>
+
+            </div>
+
+            <p class="login-pie">
+
+                Academic Hub · Gestión académica
+
+            </p>
+
+        </section>
+
+
+        <!-- FORMULARIO -->
+
+        <section class="login-formulario-panel">
+
+            <div class="login-contenedor">
+
+                <a href="{{ url_for('inicio') }}"
+                   class="volver-inicio">
+
+                    ← Volver al inicio
+
+                </a>
+
+                <div class="login-logo">
+
+                    <img src="{{ url_for('static', filename='img/logo.svg') }}"
+                         alt="Academic Hub">
+
+                </div>
+
+                <span class="etiqueta-acceso">
+
+                    Bienvenido/a
+
+                </span>
+
+                <h2>Iniciar sesión</h2>
+
+                <p class="login-descripcion">
+
+                    Ingresá tus datos para acceder
+                    a tu portal académico.
+
+                </p>
+
+
+                <!-- MENSAJES -->
+
+                {% for categoria, mensaje in get_flashed_messages(with_categories=true) %}
+
+                    <div class="alerta-login alerta-{{ categoria }}"
+                         role="status">
+
+                        {{ mensaje }}
+
+                    </div>
+
+                {% endfor %}
+
+
+                {% if error %}
+
+                    <div class="alerta-login alerta-error"
+                         role="alert">
+
+                        {{ error }}
+
+                    </div>
+
+                {% endif %}
+
+
+                <form method="POST"
+                      action="{{ url_for('login') }}"
+                      class="formulario-login">
+
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="{{ csrf_token() }}">
+
+                    <div class="campo-acceso">
+
+                        <label for="correo">
+
+                            Correo electrónico
+
+                        </label>
+
+                        <input type="email"
+                               name="correo"
+                               id="correo"
+                               autocomplete="username"
+                               placeholder="usuario@example.com"
+                               required>
+
+                    </div>
+
+                    <div class="campo-acceso">
+
+                        <label for="contrasena">
+
+                            Contraseña
+
+                        </label>
+
+                        <div class="contrasena-login">
+
+                            <input type="password"
+                                   name="contrasena"
+                                   id="contrasena"
+                                   autocomplete="current-password"
+                                   placeholder="Ingresá tu contraseña"
+                                   required>
+
+                            <button type="button"
+                                    id="mostrarContrasenaLogin"
+                                    aria-controls="contrasena"
+                                    aria-pressed="false">
+
+                                Mostrar
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <button type="submit"
+                            class="boton-acceso boton-login">
+
+                        Iniciar sesión
+
+                        {{ icono('flecha') }}
+
+                    </button>
+
+                </form>
+
+                <div class="ayuda-login">
+
+                    <p>
+
+                        ¿Tenés problemas para ingresar?
+
+                    </p>
+
+                    <span>
+
+                        Comunicate con la administración
+                        de tu institución.
+
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script defer
+            src="{{ url_for('static', filename='js/interfaz.js') }}">
+    </script>
+
+</body>
+
+</html>

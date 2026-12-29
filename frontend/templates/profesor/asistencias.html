@@ -1,0 +1,309 @@
+{% extends "base_profesor.html" %}
+
+{% block titulo %}
+    Asistencias | Academic Hub
+{% endblock %}
+
+{% block contenido %}
+
+    <h1>Registro de asistencias</h1>
+
+    <p>
+        Consultá, registrá y modificá las asistencias
+        de los estudiantes de tus cursos.
+    </p>
+
+
+    <!-- Mensajes -->
+
+    {% for mensaje in get_flashed_messages() %}
+
+        <div class="mensaje-resultado" role="status">
+
+            {{ mensaje }}
+
+        </div>
+
+    {% endfor %}
+
+
+    <!-- Seleccion del ciclo lectivo -->
+
+    <form method="GET" class="filtro">
+
+        <label for="anio">Ciclo lectivo</label>
+
+        <select name="anio" id="anio">
+
+            {% for ciclo in ciclos %}
+
+                <option value="{{ ciclo.anio }}"
+                    {% if ciclo.anio == anio %}
+                        selected
+                    {% endif %}>
+
+                    {{ ciclo.anio }}
+
+                </option>
+
+            {% endfor %}
+
+        </select>
+
+        <button type="submit">
+            Cambiar ciclo
+        </button>
+
+    </form>
+
+
+    <!-- Seleccion de curso y fecha -->
+
+    <form method="GET" class="formulario-dashboard">
+
+        <input type="hidden"
+               name="anio"
+               value="{{ anio }}">
+
+        <div class="campo">
+
+            <label for="id_asignacion">
+                Curso y materia
+            </label>
+
+            <select name="id_asignacion"
+                    id="id_asignacion"
+                    required>
+
+                <option value="">
+                    Seleccionar curso
+                </option>
+
+                {% for asignacion in asignaciones %}
+
+                    <option value="{{ asignacion.id_asignacion }}"
+
+                        {% if asignacion.id_asignacion == id_asignacion %}
+
+                            selected
+
+                        {% endif %}>
+
+                        {{ asignacion.materia }} -
+                        {{ asignacion.curso }}°
+                        {{ asignacion.division }}
+
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+
+        <div class="campo">
+
+            <label for="fecha">Fecha</label>
+
+            <input type="date"
+                   name="fecha"
+                   id="fecha"
+                   value="{{ fecha }}"
+                   max="{{ hoy }}"
+                   required>
+
+        </div>
+
+        <button type="submit">
+            Consultar estudiantes
+        </button>
+
+    </form>
+
+
+    {% if alumnos %}
+
+        <!-- Resumen de asistencias -->
+
+        <section class="resumen-asistencias">
+
+            {% for estado, cantidad in resumen.items() %}
+
+                <article class="tarjeta asistencia-resumen">
+
+                    <h2>{{ estado }}</h2>
+
+                    <div class="numero-promedio">
+
+                        {{ cantidad }}
+
+                    </div>
+
+                </article>
+
+            {% endfor %}
+
+        </section>
+
+
+        <!-- Formulario de asistencias -->
+
+        <form method="POST"
+              id="formularioAsistencias"
+              action="{{ url_for(
+                  'asistencia.registro',
+                  anio=anio,
+                  id_asignacion=id_asignacion,
+                  fecha=fecha
+              ) }}">
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+
+            <div class="encabezado-registros">
+
+                <div>
+
+                    <h2>Lista de estudiantes</h2>
+
+                    <p>
+                        Total: {{ alumnos | length }}
+                    </p>
+
+                </div>
+
+                <button type="button"
+                        id="marcarPresentes"
+                        class="boton-secundario">
+
+                    Marcar todos presentes
+
+                </button>
+
+            </div>
+
+
+            <div class="tabla-responsive">
+
+                <table class="tabla-asistencias">
+
+                    <thead>
+
+                        <tr>
+                            <th>Estudiante</th>
+                            <th>Estado</th>
+                            <th>Observaciones</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for alumno in alumnos %}
+
+                            <tr>
+
+                                <td>
+
+                                    {{ alumno.apellido }},
+                                    {{ alumno.nombre }}
+
+                                </td>
+
+                                <td>
+
+                                    <select
+                                        class="selector-asistencia"
+                                        name="estado_{{ alumno.id_inscripcion }}"
+                                        aria-label="Asistencia de {{ alumno.nombre }} {{ alumno.apellido }}"
+                                        required>
+
+                                        <option value="">
+                                            Seleccionar estado
+                                        </option>
+
+                                        {% for estado in estados %}
+
+                                            <option value="{{ estado }}"
+
+                                                {% if alumno.estado == estado %}
+
+                                                    selected
+
+                                                {% endif %}>
+
+                                                {{ estado }}
+
+                                            </option>
+
+                                        {% endfor %}
+
+                                    </select>
+
+                                </td>
+
+                                <td>
+
+                                    <input
+                                        type="text"
+                                        name="observaciones_{{ alumno.id_inscripcion }}"
+                                        value="{{ alumno.observaciones or '' }}"
+                                        placeholder="Observaciones"
+                                        aria-label="Observaciones de {{ alumno.nombre }} {{ alumno.apellido }}"
+                                        maxlength="255">
+
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <button type="submit"
+                    class="guardar-asistencias">
+
+                Guardar asistencias
+
+            </button>
+
+        </form>
+
+    {% elif id_asignacion is not none %}
+
+        <article class="tarjeta">
+
+            <p>
+                No hay estudiantes inscriptos
+                para el curso y la fecha seleccionados.
+            </p>
+
+        </article>
+
+    {% else %}
+
+        <article class="tarjeta">
+
+            <p>
+                Seleccioná un curso y una fecha
+                para comenzar.
+            </p>
+
+        </article>
+
+    {% endif %}
+
+    <script defer
+        src="{{ url_for('static', filename='js/asistencias.js') }}">
+    </script>
+    
+{% endblock %}
+

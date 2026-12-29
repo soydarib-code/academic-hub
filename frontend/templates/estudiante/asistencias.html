@@ -1,0 +1,92 @@
+{% extends "base_estudiante.html" %}
+
+{% block titulo %}
+    Asistencias | Academic Hub
+{% endblock %}
+
+{% block contenido %}
+
+    <h1>Mis asistencias</h1>
+
+    <form method="GET" class="filtro">
+
+        <label for="anio">Ciclo lectivo</label>
+
+        <select name="anio" id="anio">
+
+            {% for ciclo in [2024, 2025, 2026] %}
+
+                <option value="{{ ciclo }}"
+                    {% if ciclo == anio %}selected{% endif %}>
+                    {{ ciclo }}
+                </option>
+
+            {% endfor %}
+
+        </select>
+
+        <button type="submit">Consultar</button>
+
+    </form>
+
+    <section class="tarjetas-dashboard">
+
+        {% for registro in resumen %}
+
+            <article class="tarjeta">
+
+                <h2>{{ registro.estado }}</h2>
+
+                <div class="numero-promedio">
+                    {{ registro.cantidad }}
+                </div>
+
+            </article>
+
+        {% endfor %}
+
+    </section>
+
+    <div class="tabla-responsive">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Fecha</th>
+                    <th>Estado</th>
+                    <th>Observaciones</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for asistencia in asistencias %}
+
+                    <tr>
+                        <td>{{ asistencia.fecha }}</td>
+                        <td>{{ asistencia.estado }}</td>
+                        <td>
+                            {{ asistencia.observaciones or "-" }}
+                        </td>
+                    </tr>
+
+                {% else %}
+
+                    <tr>
+                        <td colspan="3">
+                            No hay asistencias registradas.
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+{% endblock %}

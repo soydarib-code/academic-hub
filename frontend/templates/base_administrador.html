@@ -1,0 +1,82 @@
+{% extends "componentes/portal.html" %}
+
+{% set nombre_portal = "administrador" %}
+
+{% set inicio_portal = "administrador" %}
+
+{% set endpoint_perfil = "perfiles.administrador" %}
+
+{% set navegacion = [
+
+    (
+        "General",
+
+        [
+            ("administrador",
+             "Inicio", "inicio", {}),
+
+            ("estadisticas.administrador",
+             "Estadísticas", "estadisticas", {})
+        ]
+    ),
+
+    (
+        "Gestión institucional",
+
+        [
+            ("admin.usuarios",
+             "Usuarios", "usuarios", {}),
+
+            ("admin.registros",
+             "Estudiantes", "mochila",
+             {"seccion": "estudiantes"}),
+
+            ("admin.registros",
+             "Profesores", "diploma",
+             {"seccion": "profesores"}),
+
+            ("admin.registros",
+             "Materias", "materias",
+             {"seccion": "materias"}),
+
+            ("admin.registros",
+             "Cursos", "cursos",
+             {"seccion": "cursos"}),
+
+            ("admin.registros",
+             "Inscripciones", "entregas",
+             {"seccion": "inscripciones"})
+        ]
+    ),
+
+    (
+        "Organización académica",
+
+        [
+            ("admin.registros",
+             "Asignaciones", "libro",
+             {"seccion": "asignaciones"}),
+
+            ("horarios.administrador",
+             "Horarios", "calendario", {}),
+
+            ("admin.registros",
+             "Ciclos lectivos", "calendario",
+             {"seccion": "ciclos"}),
+
+            ("admin.registros",
+             "Períodos académicos", "evaluacion",
+             {"seccion": "periodos"})
+        ]
+    ),
+
+    (
+        "Configuración",
+
+        [
+            ("perfiles.administrador",
+             "Mi perfil", "perfil", {})
+        ]
+    )
+
+] %}

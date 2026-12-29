@@ -1,0 +1,746 @@
+/* =========================================
+   RESPONSIVE - PANTALLAS MEDIANAS
+   ========================================= */
+
+@media (max-width: 1250px) {
+
+    .nueva-interfaz .tarjetas-dashboard {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+    }
+
+    .nueva-interfaz .contenido {
+
+        padding: 25px;
+
+    }
+
+}
+
+
+/* =========================================
+   RESPONSIVE - TABLET
+   ========================================= */
+
+@media (max-width: 1000px) {
+
+    .nueva-interfaz .sidebar {
+
+        width: 240px;
+
+        padding: 20px 12px;
+
+    }
+
+    .nueva-interfaz .marca-logo {
+
+        width: 40px;
+
+        height: 40px;
+
+    }
+
+    .nueva-interfaz .marca-texto h2 {
+
+        font-size: 18px;
+
+    }
+
+    .nueva-interfaz .sidebar .enlace-navegacion {
+
+        padding: 10px;
+
+        font-size: 12px;
+
+    }
+
+    .nueva-interfaz .contenido {
+
+        padding: 22px;
+
+    }
+
+    .banner-bienvenida {
+
+        padding: 25px;
+
+    }
+
+    .banner-ilustracion {
+
+        width: 95px;
+
+        height: 95px;
+
+        padding: 15px;
+
+    }
+
+}
+
+
+/* =========================================
+   RESPONSIVE - MOBILE
+   ========================================= */
+
+@media (max-width: 768px) {
+
+    .nueva-interfaz.dashboard {
+
+        display: flex;
+
+        flex-direction: column;
+
+        width: 100%;
+
+        min-height: 100dvh;
+
+    }
+
+
+    /* Sidebar convertida en header */
+
+    .nueva-interfaz .sidebar {
+
+        position: sticky;
+
+        top: 0;
+
+        z-index: 1000;
+
+        width: 100%;
+
+        height: auto;
+
+        max-height: 90dvh;
+
+        padding: 0;
+
+        overflow: visible;
+
+    }
+
+    .nueva-interfaz .sidebar-header {
+
+        width: 100%;
+
+        padding: 13px 18px;
+
+        border-bottom: none;
+
+    }
+
+    .nueva-interfaz .sidebar-marca {
+
+        gap: 10px;
+
+        min-width: 0;
+
+    }
+
+    .nueva-interfaz .marca-logo {
+
+        width: 43px;
+
+        height: 43px;
+
+    }
+
+    .nueva-interfaz .marca-texto h2 {
+
+        font-size: 19px;
+
+    }
+
+    .nueva-interfaz .marca-texto p {
+
+        font-size: 11px;
+
+    }
+
+
+    /* Boton hamburguesa */
+
+    .nueva-interfaz .sidebar .menu-toggle {
+
+        display: flex;
+
+        flex-direction: column;
+
+        justify-content: center;
+
+        align-items: center;
+
+        gap: 5px;
+
+        width: 44px;
+
+        height: 44px;
+
+        flex-shrink: 0;
+
+        padding: 8px;
+
+        background-color: rgba(255, 255, 255, 0.12);
+
+        border: 0;
+
+        border-radius: 10px;
+
+        cursor: pointer;
+
+    }
+
+    .nueva-interfaz .menu-toggle span {
+
+        display: block;
+
+        width: 23px;
+
+        height: 2px;
+
+        background-color: var(--white);
+
+        border-radius: 4px;
+
+        transition: transform 0.3s ease,
+                    opacity 0.3s ease;
+
+    }
+
+    .nueva-interfaz .menu-toggle[aria-expanded="true"] span:nth-child(1) {
+
+        transform: translateY(7px) rotate(45deg);
+
+    }
+
+    .nueva-interfaz .menu-toggle[aria-expanded="true"] span:nth-child(2) {
+
+        opacity: 0;
+
+    }
+
+    .nueva-interfaz .menu-toggle[aria-expanded="true"] span:nth-child(3) {
+
+        transform: translateY(-7px) rotate(-45deg);
+
+    }
+
+
+    /* Menu desplegable */
+
+    .nueva-interfaz .menu-contenido {
+
+        display: flex;
+
+        flex-direction: column;
+
+        gap: 10px;
+
+        width: 100%;
+
+        max-height: 0;
+
+        padding: 0 15px;
+
+        opacity: 0;
+
+        visibility: hidden;
+
+        overflow: hidden;
+
+        transition: max-height 0.4s ease,
+                    opacity 0.25s ease,
+                    padding 0.3s ease,
+                    visibility 0.3s ease;
+
+    }
+
+    .nueva-interfaz .menu-contenido.activo {
+
+        max-height: 72dvh;
+
+        padding: 0 15px 15px;
+
+        opacity: 1;
+
+        visibility: visible;
+
+    }
+
+    .nueva-interfaz .sidebar nav {
+
+        flex: 1 1 auto;
+
+        min-height: 0;
+
+        overflow-y: auto;
+
+        gap: 3px;
+
+    }
+
+    .nueva-interfaz .grupo-navegacion {
+
+        padding: 10px 10px 4px;
+
+        font-size: 9px;
+
+    }
+
+    .nueva-interfaz .sidebar .enlace-navegacion {
+
+        font-size: 13px;
+
+        padding: 9px 12px;
+
+        gap: 10px;
+
+        min-height: 40px;
+
+    }
+
+    .nueva-interfaz .enlace-navegacion .icono-ui {
+
+        width: 21px;
+
+        height: 21px;
+
+    }
+
+    .nueva-interfaz .sidebar .formulario-salida {
+
+        padding-top: 10px;
+
+    }
+
+
+    /* Contenido */
+
+    .nueva-interfaz .contenido {
+
+        width: 100%;
+
+        max-width: 100%;
+
+        padding: 20px 16px;
+
+        min-width: 0;
+
+    }
+
+    .barra-superior-portal {
+
+        margin-bottom: 20px;
+
+        padding-bottom: 15px;
+
+    }
+
+    .ruta-navegacion {
+
+        font-size: 11px;
+
+    }
+
+    .acceso-perfil {
+
+        padding: 8px;
+
+    }
+
+    .acceso-perfil span {
+
+        display: none;
+
+    }
+
+    .acceso-perfil .icono-ui {
+
+        width: 25px;
+
+        height: 25px;
+
+    }
+
+    .nueva-interfaz .contenido h1 {
+
+        font-size: 28px;
+
+    }
+
+
+    /* Banner de bienvenida */
+
+    .banner-bienvenida {
+
+        min-height: auto;
+
+        padding: 25px 20px;
+
+        gap: 15px;
+
+        border-radius: 16px;
+
+    }
+
+    .nueva-interfaz .banner-bienvenida h1 {
+
+        font-size: 25px;
+
+    }
+
+    .banner-bienvenida p {
+
+        font-size: 13px;
+
+    }
+
+    .banner-ilustracion {
+
+        width: 70px;
+
+        height: 70px;
+
+        padding: 12px;
+
+    }
+
+
+    /* Tarjetas */
+
+    .nueva-interfaz .tarjetas-dashboard {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 12px;
+
+    }
+
+    .nueva-interfaz .tarjeta {
+
+        padding: 18px;
+
+    }
+
+    .nueva-interfaz .tarjeta h2 {
+
+        font-size: 16px;
+
+    }
+
+    .nueva-interfaz .tarjeta p {
+
+        font-size: 12px;
+
+    }
+
+    .icono-tarjeta {
+
+        width: 45px;
+
+        height: 45px;
+
+        margin-bottom: 13px;
+
+    }
+
+    .nueva-interfaz .icono-tarjeta .icono-ui {
+
+        width: 28px;
+
+        height: 28px;
+
+    }
+
+
+    /* Formularios */
+
+    .nueva-interfaz .formulario-dashboard {
+
+        width: 100%;
+
+        padding: 20px;
+
+    }
+
+    .nueva-interfaz .filtro {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        gap: 12px;
+
+    }
+
+    .nueva-interfaz .filtro select,
+
+    .nueva-interfaz .filtro button {
+
+        width: 100%;
+
+    }
+
+    .nueva-interfaz .encabezado-registros,
+
+    .nueva-interfaz .barra-registros {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        gap: 15px;
+
+    }
+
+    .nueva-interfaz #buscadorRegistros {
+
+        width: 100%;
+
+    }
+
+
+    /* Tablas generales adaptadas a tarjetas */
+
+    .nueva-interfaz .contenedor-tabla-mobile {
+
+        background: transparent;
+
+        border: none;
+
+        box-shadow: none;
+
+        overflow: visible;
+
+    }
+
+    .nueva-interfaz .tabla-mobile {
+
+        display: block;
+
+        width: 100%;
+
+        min-width: 0;
+
+        background-color: transparent;
+
+    }
+
+    .nueva-interfaz .tabla-mobile thead {
+
+        position: absolute;
+
+        width: 1px;
+
+        height: 1px;
+
+        padding: 0;
+
+        overflow: hidden;
+
+        clip-path: inset(50%);
+
+    }
+
+    .nueva-interfaz .tabla-mobile tbody {
+
+        display: flex;
+
+        flex-direction: column;
+
+        gap: 15px;
+
+    }
+
+    .nueva-interfaz .tabla-mobile tr {
+
+        display: block;
+
+        width: 100%;
+
+        background-color: var(--white);
+
+        border: 1px solid var(--border-soft);
+
+        border-radius: var(--radius-md);
+
+        padding: 15px;
+
+        box-shadow: var(--shadow-card);
+
+    }
+
+    .nueva-interfaz .tabla-mobile td {
+
+        display: grid;
+
+        grid-template-columns:
+            minmax(80px, 38%) minmax(0, 1fr);
+
+        align-items: center;
+
+        gap: 12px;
+
+        width: 100%;
+
+        padding: 12px 0;
+
+        text-align: left;
+
+        border-bottom: 1px solid var(--border-soft);
+
+        overflow-wrap: anywhere;
+
+    }
+
+    .nueva-interfaz .tabla-mobile td[data-label]::before {
+
+        content: attr(data-label);
+
+        color: var(--burgundy);
+
+        font-size: 12px;
+
+        font-weight: 700;
+
+    }
+
+    .nueva-interfaz .tabla-mobile td:last-child {
+
+        border-bottom: 0;
+
+    }
+
+    .nueva-interfaz .tabla-mobile td[colspan] {
+
+        display: block;
+
+        text-align: center;
+
+    }
+
+    .nueva-interfaz .tabla-mobile td.acciones-mobile {
+
+        display: block;
+
+    }
+
+    .nueva-interfaz .tabla-mobile td.acciones-mobile::before {
+
+        display: block;
+
+        margin-bottom: 12px;
+
+    }
+
+    .nueva-interfaz .tabla-mobile td form {
+
+        max-width: 100%;
+
+    }
+
+
+    /* Tablas especializadas existentes */
+
+    .nueva-interfaz .tabla-horarios,
+
+    .nueva-interfaz .tabla-asistencias,
+
+    .nueva-interfaz .tabla-entregas {
+
+        min-width: 0;
+
+    }
+
+    .nueva-interfaz .tabla-horarios tr,
+
+    .nueva-interfaz .tabla-entregas tr {
+
+        border-color: var(--border-soft);
+
+    }
+
+    .nueva-interfaz .tabla-horarios td::before,
+
+    .nueva-interfaz .tabla-entregas td::before {
+
+        color: var(--burgundy);
+
+    }
+
+
+    /* Footer */
+
+    .footer-portal {
+
+        flex-direction: column;
+
+        text-align: center;
+
+        align-items: center;
+
+    }
+
+}
+
+
+/* =========================================
+   CELULARES PEQUENOS
+   ========================================= */
+
+@media (max-width: 480px) {
+
+    .nueva-interfaz .tarjetas-dashboard {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .nueva-interfaz .contenido {
+
+        padding: 18px 14px;
+
+    }
+
+    .banner-bienvenida {
+
+        flex-direction: column-reverse;
+
+        align-items: flex-start;
+
+    }
+
+    .banner-ilustracion {
+
+        width: 65px;
+
+        height: 65px;
+
+    }
+
+    .nueva-interfaz .formulario-dashboard {
+
+        padding: 16px;
+
+    }
+
+    .nueva-interfaz .encabezado-registros .boton {
+
+        width: 100%;
+
+    }
+
+    .nueva-interfaz .tabla-mobile td {
+
+        grid-template-columns:
+            minmax(0, 1fr);
+
+        gap: 6px;
+
+    }
+
+}

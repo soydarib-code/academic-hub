@@ -1,0 +1,71 @@
+{% extends "componentes/portal.html" %}
+
+{% set nombre_portal = "profesor" %}
+
+{% set inicio_portal = "profesor" %}
+
+{% set endpoint_perfil = "perfiles.profesor" %}
+
+{% set navegacion = [
+
+    (
+        "General",
+
+        [
+            ("profesor",
+             "Inicio", "inicio", {}),
+
+            ("estadisticas.profesor",
+             "Estadísticas", "estadisticas", {})
+        ]
+    ),
+
+    (
+        "Organización académica",
+
+        [
+            ("profesor_cursos",
+             "Mis cursos", "cursos", {}),
+
+            ("profesor_alumnos",
+             "Mis estudiantes", "mochila", {}),
+
+            ("horarios.profesor",
+             "Mis horarios", "calendario", {}),
+
+            ("asistencia.registro",
+             "Asistencias", "asistencia", {})
+        ]
+    ),
+
+    (
+        "Gestión académica",
+
+        [
+            ("profesor_calificaciones",
+             "Calificaciones", "diploma", {}),
+
+            ("profesor_cargar_nota",
+             "Cargar calificaciones", "materias", {}),
+
+            ("profesor_trabajos",
+             "Trabajos prácticos", "libro", {}),
+
+            ("entregas.profesor",
+             "Gestionar entregas", "entregas", {}),
+
+            ("profesor_evaluaciones",
+             "Evaluaciones", "evaluacion", {})
+        ]
+    ),
+
+    (
+        "Configuración",
+
+        [
+            ("perfiles.profesor",
+             "Mi perfil", "perfil", {})
+        ]
+    )
+
+] %}

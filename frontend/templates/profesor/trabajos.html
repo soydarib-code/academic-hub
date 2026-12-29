@@ -1,0 +1,196 @@
+{% extends "base_profesor.html" %}
+
+{% block titulo %}
+    Trabajos prácticos | Academic Hub
+{% endblock %}
+
+{% block contenido %}
+
+    <div class="encabezado-registros">
+
+        <div>
+
+            <h1>Trabajos prácticos</h1>
+
+            <p>Publicá y administrá tus actividades académicas.</p>
+
+        </div>
+
+        <a class="boton"
+           href="{{ url_for('entregas.profesor', anio=anio) }}">
+
+            Gestionar entregas
+
+        </a>
+
+    </div>
+
+    {% for mensaje in get_flashed_messages() %}
+
+        <div class="mensaje-resultado">
+
+            {{ mensaje }}
+
+        </div>
+
+    {% endfor %}
+
+
+    <!-- PUBLICAR TRABAJO -->
+
+    <form method="POST" class="formulario-dashboard">
+
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <h2>Publicar trabajo práctico</h2>
+
+        <div class="campo">
+
+            <label for="id_asignacion">
+
+                Curso y materia
+
+            </label>
+
+            <select name="id_asignacion"
+                    id="id_asignacion"
+                    required>
+
+                <option value="">Seleccionar curso</option>
+
+                {% for asignacion in asignaciones %}
+
+                    <option value="{{ asignacion.id_asignacion }}">
+
+                        {{ asignacion.materia }} -
+                        {{ asignacion.curso }}°
+                        {{ asignacion.division }}
+
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+        <div class="campo">
+
+            <label for="titulo">
+
+                Título del trabajo
+
+            </label>
+
+            <input type="text"
+                   name="titulo"
+                   id="titulo"
+                   maxlength="100"
+                   required>
+
+        </div>
+
+        <div class="campo">
+
+            <label for="descripcion">
+
+                Descripción
+
+            </label>
+
+            <textarea name="descripcion"
+                      id="descripcion"
+                      required></textarea>
+
+        </div>
+
+        <div class="campo">
+
+            <label for="fecha_entrega">
+
+                Fecha límite de entrega
+
+            </label>
+
+            <input type="date"
+                   name="fecha_entrega"
+                   id="fecha_entrega"
+                   required>
+
+        </div>
+
+        <button type="submit">
+
+            Publicar trabajo
+
+        </button>
+
+    </form>
+
+
+    <!-- TRABAJOS PUBLICADOS -->
+
+    <h2>Trabajos publicados</h2>
+
+    <section class="tarjetas-dashboard">
+
+        {% for trabajo in trabajos %}
+
+            <article class="tarjeta">
+
+                <p class="materia-entrega">
+
+                    {{ trabajo.materia }} -
+                    {{ trabajo.curso }}°
+                    {{ trabajo.division }}
+
+                </p>
+
+                <h2>{{ trabajo.titulo }}</h2>
+
+                <p>{{ trabajo.descripcion }}</p>
+
+                <p>
+
+                    <strong>Publicado:</strong>
+
+                    {{ trabajo.fecha_publicacion }}
+
+                </p>
+
+                <p>
+
+                    <strong>Fecha límite:</strong>
+
+                    {{ trabajo.fecha_entrega }}
+
+                </p>
+
+                <div class="acciones-trabajo">
+
+                    <a class="boton"
+                       href="{{ url_for(
+                           'entregas.profesor',
+                           id_tarea=trabajo.id_tarea,
+                           anio=anio
+                       ) }}">
+
+                        Ver entregas
+
+                    </a>
+
+                </div>
+
+            </article>
+
+        {% else %}
+
+            <p>No hay trabajos publicados.</p>
+
+        {% endfor %}
+
+    </section>
+
+{% endblock %}

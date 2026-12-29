@@ -1,0 +1,120 @@
+{% from "componentes/iconos.html" import icono %}
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Error {{ codigo }} | Academic Hub
+    </title>
+
+    <link rel="icon"
+          type="image/svg+xml"
+          href="{{ url_for('static', filename='img/logo.svg') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/sistema-diseno.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/errores.css') }}">
+
+</head>
+
+<body class="pagina-error">
+
+    <main class="contenedor-error">
+
+        <a href="{{ url_for('inicio') }}"
+           class="marca-error">
+
+            <img src="{{ url_for('static', filename='img/logo.svg') }}"
+                 alt="">
+
+            <span>Academic Hub</span>
+
+        </a>
+
+        <section class="tarjeta-error">
+
+            <div class="ilustracion-error">
+
+                {% if codigo == 403 %}
+
+                    {{ icono('usuarios') }}
+
+                {% elif codigo == 429 %}
+
+                    {{ icono('calendario') }}
+
+                {% elif codigo == 500 %}
+
+                    {{ icono('virtual') }}
+
+                {% else %}
+
+                    {{ icono('libro') }}
+
+                {% endif %}
+
+            </div>
+
+            <span class="codigo-error">
+
+                {{ codigo }}
+
+            </span>
+
+            <h1>{{ titulo_error }}</h1>
+
+            <p>{{ mensaje }}</p>
+
+            <div class="acciones-error">
+
+                {% if codigo == 429 %}
+
+                    <a class="boton-error"
+                       href="{{ url_for('login') }}">
+
+                        Volver al login
+
+                    </a>
+
+                {% else %}
+
+                    <a class="boton-error"
+                       href="{{ url_for(destino) }}">
+
+                        Volver al inicio
+
+                    </a>
+
+                {% endif %}
+
+                <a class="boton-error-secundario"
+                   href="{{ url_for('inicio') }}">
+
+                    Página principal
+
+                </a>
+
+            </div>
+
+        </section>
+
+        <footer>
+
+            Academic Hub · Sistema de gestión académica
+
+        </footer>
+
+    </main>
+
+</body>
+
+</html>

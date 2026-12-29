@@ -1,0 +1,217 @@
+{% from "componentes/iconos.html" import icono %}
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block titulo %}Academic Hub{% endblock %}
+    </title>
+
+    <link rel="icon"
+          type="image/svg+xml"
+          href="{{ url_for('static', filename='img/logo.svg') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/estilos.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/sistema-diseno.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/responsive.css') }}">
+
+</head>
+
+<body class="dashboard nueva-interfaz">
+
+    <aside class="sidebar">
+
+        <div class="sidebar-header">
+
+            <a class="sidebar-marca"
+               href="{{ url_for(inicio_portal) }}">
+
+                <div class="marca-logo">
+
+                    <img src="{{ url_for('static', filename='img/logo.svg') }}"
+                         alt="">
+
+                </div>
+
+                <div class="marca-texto">
+
+                    <h2>Academic Hub</h2>
+
+                    <p>Portal del {{ nombre_portal }}</p>
+
+                </div>
+
+            </a>
+
+            <button class="menu-toggle"
+                    id="menuToggle"
+                    type="button"
+                    aria-label="Abrir menú"
+                    aria-expanded="false"
+                    aria-controls="menuContenido">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+        </div>
+
+        <div class="menu-contenido" id="menuContenido">
+
+            <nav aria-label="Navegación principal">
+
+                {% for grupo, enlaces in navegacion %}
+
+                    <p class="grupo-navegacion">
+                        {{ grupo }}
+                    </p>
+
+                    {% for enlace in enlaces %}
+
+                        {% set activo =
+                            request.endpoint == enlace[0]
+                            and (
+                                not enlace[3]
+                                or request.view_args.get('seccion')
+                                == enlace[3].get('seccion')
+                            )
+                        %}
+
+                        {% if not activo and enlace[0] == 'admin.registros' %}
+
+                            {% set activo =
+                                request.endpoint in [
+                                    'admin.nuevo_registro',
+                                    'admin.modificar_registro'
+                                ]
+                                and request.view_args.get('seccion')
+                                == enlace[3].get('seccion')
+                            %}
+
+                        {% endif %}
+
+                        <a href="{{ url_for(enlace[0], **enlace[3]) }}"
+                           class="enlace-navegacion{% if activo %} enlace-activo{% endif %}"
+                           {% if activo %}aria-current="page"{% endif %}>
+
+                            {{ icono(enlace[2]) }}
+
+                            <span>{{ enlace[1] }}</span>
+
+                        </a>
+
+                    {% endfor %}
+
+                {% endfor %}
+
+            </nav>
+
+            <form action="{{ url_for('logout') }}"
+                  method="POST"
+                  class="formulario-salida">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <button type="submit"
+                        class="boton-salida">
+
+                    {{ icono('salir') }}
+
+                    <span>Cerrar sesión</span>
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </aside>
+
+
+    <!-- CONTENIDO PRINCIPAL -->
+
+    <main class="contenido" id="contenidoPrincipal">
+
+        <div class="barra-superior-portal">
+
+            <div class="ruta-navegacion">
+
+                <span>Academic Hub</span>
+
+                <span aria-hidden="true">/</span>
+
+                <strong id="seccionActual">Portal</strong>
+
+            </div>
+
+            <a class="acceso-perfil"
+               href="{{ url_for(endpoint_perfil) }}"
+               aria-label="Mi perfil">
+
+                {{ icono('perfil') }}
+
+                <span>Mi cuenta</span>
+
+            </a>
+
+        </div>
+
+        {% if nombre_portal == "administrador" %}
+
+            {% for categoria, mensaje in get_flashed_messages(with_categories=true) %}
+
+                <div class="mensaje-resultado mensaje-{{ categoria }}"
+                     role="status">
+
+                    {{ mensaje }}
+
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+        {% block contenido %}
+        {% endblock %}
+
+        <footer class="footer-portal">
+
+            <span>Academic Hub</span>
+
+            <span>Sistema de gestión académica</span>
+
+        </footer>
+
+    </main>
+
+
+    <!-- JAVASCRIPT EXISTENTE -->
+
+    <script src="{{ url_for('static', filename='js/main.js') }}">
+    </script>
+
+    <!-- NUEVAS INTERACCIONES -->
+
+    <script defer
+            src="{{ url_for('static', filename='js/interfaz.js') }}">
+    </script>
+
+</body>
+
+</html>

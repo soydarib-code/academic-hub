@@ -1,0 +1,171 @@
+{% extends "base_administrador.html" %}
+
+{% block titulo %}
+    Horarios | Academic Hub
+{% endblock %}
+
+{% block contenido %}
+
+    <div class="encabezado-registros">
+
+        <div>
+            <h1>Gestión de horarios</h1>
+            <p>Organizá los horarios de cursada de la institución.</p>
+        </div>
+
+        <a class="boton"
+           href="{{ url_for('horarios.nuevo', anio=anio) }}">
+            + Nuevo horario
+        </a>
+
+    </div>
+
+    <form method="GET" class="filtro">
+
+        <label for="anio">Ciclo lectivo</label>
+
+        <select name="anio" id="anio">
+
+            {% for ciclo in ciclos %}
+
+                <option value="{{ ciclo.anio }}"
+                    {% if ciclo.anio == anio %}selected{% endif %}>
+                    {{ ciclo.anio }}
+                </option>
+
+            {% endfor %}
+
+        </select>
+
+        <button type="submit">Consultar</button>
+
+    </form>
+
+    <div class="barra-registros">
+
+        <p>
+            Total de horarios:
+            <strong>{{ horarios | length }}</strong>
+        </p>
+
+        <input type="search"
+               id="buscadorRegistros"
+               placeholder="Buscar materia, curso o profesor..."
+               aria-label="Buscar horarios">
+
+    </div>
+
+    <div class="tabla-responsive">
+
+        <table id="tablaRegistros" class="tabla-horarios">
+
+            <thead>
+
+                <tr>
+                    <th>Día</th>
+                    <th>Materia</th>
+                    <th>Curso</th>
+                    <th>Profesor</th>
+                    <th>Inicio</th>
+                    <th>Fin</th>
+                    <th>Aula</th>
+                    <th>Acciones</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for horario in horarios %}
+
+                    <tr>
+
+                        <td data-label="Día">
+                            {{ horario.dia }}
+                        </td>
+
+                        <td data-label="Materia">
+                            {{ horario.materia }}
+                        </td>
+
+                        <td data-label="Curso">
+                            {{ horario.curso }}° {{ horario.division }}
+                        </td>
+
+                        <td data-label="Profesor">
+                            {{ horario.profesor }}
+                        </td>
+
+                        <td data-label="Inicio">
+                            {{ horario.hora_inicio }}
+                        </td>
+
+                        <td data-label="Fin">
+                            {{ horario.hora_fin }}
+                        </td>
+
+                        <td data-label="Aula">
+                            {{ horario.aula }}
+                        </td>
+
+                        <td data-label="Acciones">
+
+                            <div class="acciones-horario">
+
+                                <a class="boton-editar"
+                                   href="{{ url_for(
+                                   'horarios.editar',
+                                   id_horario=horario.id_horario) }}">
+
+                                    Editar
+
+                                </a>
+
+                                <form method="POST"
+                                      class="formulario-accion eliminar-horario"
+                                      action="{{ url_for(
+                                      'horarios.eliminar',
+                                      id_horario=horario.id_horario) }}">
+
+                                    <input type="hidden"
+                                           name="csrf_token"
+                                           value="{{ csrf_token() }}">
+
+                                    <button type="submit"
+                                            class="boton-desactivar">
+
+                                        Eliminar
+
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% if not horarios %}
+
+        <p>No hay horarios registrados en este ciclo lectivo.</p>
+
+    {% endif %}
+
+    <p id="sinResultados" hidden>
+        No se encontraron horarios.
+    </p>
+
+    <script defer
+            src="{{ url_for('static', filename='js/horarios.js') }}">
+    </script>
+
+{% endblock %}

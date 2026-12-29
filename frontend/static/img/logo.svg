@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 120 120"
+     role="img"
+     aria-labelledby="titulo">
+
+    <title id="titulo">Academic Hub</title>
+
+    <g stroke="#6C0820"
+       stroke-width="4"
+       stroke-linecap="round"
+       stroke-linejoin="round">
+
+        <!-- Libro abierto -->
+
+        <path
+            d="M60 65
+               Q38 48 12 57
+               V99
+               Q38 90 60 108
+               Q82 90 108 99
+               V57
+               Q82 48 60 65Z"
+            fill="#F2AEBC"/>
+
+        <path
+            d="M60 65V108
+               M23 68Q41 64 49 75
+               M23 80Q40 76 49 86
+               M71 75Q88 64 97 68
+               M71 86Q88 76 97 80"
+            fill="none"/>
+
+        <!-- Birrete -->
+
+        <path
+            d="M35 32V48Q60 65 85 48V32"
+            fill="#5A86CB"/>
+
+        <path
+            d="M7 26L60 7L113 26L60 46Z"
+            fill="#3D5D91"/>
+
+        <path
+            d="M103 31V47"
+            fill="none"/>
+
+        <circle
+            cx="103"
+            cy="51"
+            r="4"
+            fill="#F2AEBC"/>
+
+    </g>
+
+</svg>

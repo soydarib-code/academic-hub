@@ -1,0 +1,55 @@
+{% extends "base_profesor.html" %}
+
+{% block titulo %}
+    Modificar calificación | Academic Hub
+{% endblock %}
+
+{% block contenido %}
+
+    <h1>Modificar calificación</h1>
+
+    {% for mensaje in get_flashed_messages() %}
+
+        <div class="mensaje-resultado">
+            {{ mensaje }}
+        </div>
+
+    {% endfor %}
+
+    <form method="POST" class="formulario-dashboard">
+
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <h2>
+            {{ calificacion.nombre }}
+            {{ calificacion.apellido }}
+        </h2>
+
+        <p>{{ calificacion.evaluacion }}</p>
+
+        <div class="campo">
+
+            <label for="nota">Calificación</label>
+
+            <input type="number"
+                   name="nota"
+                   id="nota"
+                   value="{{ calificacion.nota }}"
+                   min="1"
+                   max="10"
+                   step="0.01"
+                   required>
+
+        </div>
+
+        <button type="submit">Guardar cambios</button>
+
+        <a href="{{ url_for('profesor_calificaciones') }}">
+            Volver a calificaciones
+        </a>
+
+    </form>
+
+{% endblock %}

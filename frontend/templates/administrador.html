@@ -1,0 +1,148 @@
+{% extends "base_administrador.html" %}
+
+{% block titulo %}
+    Administración | Academic Hub
+{% endblock %}
+
+{% block contenido %}
+
+    <h1>Panel de administración</h1>
+
+    <p>
+        Gestioná y supervisá la información académica
+        del Instituto Técnico Horizonte.
+    </p>
+
+    <h2>Resumen institucional</h2>
+
+    <section class="tarjetas-dashboard">
+
+        <a class="tarjeta"
+           href="{{ url_for('admin.registros', seccion='estudiantes') }}">
+            <h2>Estudiantes</h2>
+            <div class="numero-promedio">
+                {{ estadisticas.estudiantes }}
+            </div>
+            <p>Estudiantes registrados</p>
+        </a>
+
+        <a class="tarjeta"
+           href="{{ url_for('admin.registros', seccion='profesores') }}">
+            <h2>Profesores</h2>
+            <div class="numero-promedio">
+                {{ estadisticas.profesores }}
+            </div>
+            <p>Profesores registrados</p>
+        </a>
+
+        <a class="tarjeta"
+           href="{{ url_for('admin.registros', seccion='materias') }}">
+            <h2>Materias</h2>
+            <div class="numero-promedio">
+                {{ estadisticas.materias }}
+            </div>
+            <p>Materias registradas</p>
+        </a>
+
+        <a class="tarjeta"
+           href="{{ url_for('admin.registros', seccion='cursos') }}">
+            <h2>Cursos</h2>
+            <div class="numero-promedio">
+                {{ estadisticas.cursos }}
+            </div>
+            <p>Cursos registrados</p>
+        </a>
+
+        <a class="tarjeta"
+           href="{{ url_for('admin.usuarios') }}">
+            <h2>Usuarios</h2>
+            <div class="numero-promedio">
+                {{ estadisticas.usuarios }}
+            </div>
+            <p>Cuentas registradas</p>
+        </a>
+
+        <a class="tarjeta"
+           href="{{ url_for('admin.registros', seccion='inscripciones') }}">
+            <h2>Inscripciones</h2>
+            <div class="numero-promedio">
+                {{ estadisticas.inscripciones }}
+            </div>
+            <p>Inscripciones registradas</p>
+        </a>
+
+        <article class="tarjeta">
+            <h2>Evaluaciones</h2>
+            <div class="numero-promedio">
+                {{ estadisticas.evaluaciones }}
+            </div>
+            <p>Evaluaciones registradas</p>
+        </article>
+
+        <article class="tarjeta">
+            <h2>Calificaciones</h2>
+            <div class="numero-promedio">
+                {{ estadisticas.calificaciones }}
+            </div>
+            <p>Calificaciones registradas</p>
+        </article>
+
+    </section>
+
+    <h2>Organización académica</h2>
+
+    <section class="tarjetas-dashboard">
+
+        <a class="tarjeta"
+           href="{{ url_for('admin.registros', seccion='asignaciones') }}">
+            <h2>Asignaciones</h2>
+            <p>Consultá la distribución de profesores y materias.</p>
+        </a>
+
+        <a class="tarjeta"
+           href="{{ url_for('horarios.administrador') }}">
+            <h2>Horarios</h2>
+            <p>Organizá los horarios, aulas y días de cursada.</p>
+        </a>
+
+        <a class="tarjeta"
+           href="{{ url_for('admin.registros', seccion='ciclos') }}">
+            <h2>Ciclos lectivos</h2>
+            <p>Consultá los años académicos registrados.</p>
+        </a>
+
+        <a class="tarjeta"
+           href="{{ url_for('admin.registros', seccion='periodos') }}">
+            <h2>Períodos académicos</h2>
+            <p>Consultá la organización de cada ciclo lectivo.</p>
+        </a>
+
+    
+        <a class="tarjeta"
+           href="{{ url_for('estadisticas.administrador') }}">
+
+            <h2>Estadísticas</h2>
+
+            <p>
+                Consultá los indicadores
+                del rendimiento académico.
+            </p>
+
+        </a>
+
+    
+        <a class="tarjeta"
+           href="{{ url_for('perfiles.administrador') }}">
+
+            <h2>Mi perfil</h2>
+
+            <p>
+                Consultá tus datos personales
+                y configurá tu cuenta.
+            </p>
+
+        </a>
+
+    </section>
+
+{% endblock %}

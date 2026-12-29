@@ -1,0 +1,179 @@
+{% extends "base_profesor.html" %}
+
+{% block titulo %}
+    Evaluaciones | Academic Hub
+{% endblock %}
+
+{% block contenido %}
+
+    <h1>Evaluaciones</h1>
+
+    {% for mensaje in get_flashed_messages() %}
+
+        <div class="mensaje-resultado">
+            {{ mensaje }}
+        </div>
+
+    {% endfor %}
+
+    <form method="POST" class="formulario-dashboard">
+
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <h2>Crear evaluación</h2>
+
+        <div class="campo">
+
+            <label for="id_asignacion">Curso y materia</label>
+
+            <select name="id_asignacion"
+                    id="id_asignacion" required>
+
+                {% for asignacion in asignaciones %}
+
+                    <option value="{{ asignacion.id_asignacion }}">
+
+                        {{ asignacion.materia }} -
+                        {{ asignacion.curso }}°
+                        {{ asignacion.division }}
+
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+        <div class="campo">
+
+            <label for="id_periodo">Período académico</label>
+
+            <select name="id_periodo"
+                    id="id_periodo" required>
+
+                {% for periodo in periodos %}
+
+                    <option value="{{ periodo.id_periodo }}">
+                        {{ periodo.nombre }}
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+        <div class="campo">
+
+            <label for="id_tipo">Tipo de evaluación</label>
+
+            <select name="id_tipo" id="id_tipo" required>
+
+                {% for tipo in tipos %}
+
+                    <option value="{{ tipo.id_tipo }}">
+                        {{ tipo.nombre }}
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+        <div class="campo">
+
+            <label for="titulo">Título</label>
+
+            <input type="text"
+                   name="titulo"
+                   id="titulo"
+                   maxlength="100"
+                   required>
+
+        </div>
+
+        <div class="campo">
+
+            <label for="descripcion">Descripción</label>
+
+            <textarea name="descripcion"
+                      id="descripcion"
+                      maxlength="255"></textarea>
+
+        </div>
+
+        <div class="campo">
+
+            <label for="fecha">Fecha de evaluación</label>
+
+            <input type="date"
+                   name="fecha"
+                   id="fecha"
+                   required>
+
+        </div>
+
+        <button type="submit">Crear evaluación</button>
+
+    </form>
+
+    <h2>Evaluaciones registradas</h2>
+
+    <div class="tabla-responsive">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Materia</th>
+                    <th>Curso</th>
+                    <th>Evaluación</th>
+                    <th>Tipo</th>
+                    <th>Fecha</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for evaluacion in evaluaciones %}
+
+                    <tr>
+
+                        <td>{{ evaluacion.materia }}</td>
+
+                        <td>
+                            {{ evaluacion.curso }}°
+                            {{ evaluacion.division }}
+                        </td>
+
+                        <td>{{ evaluacion.titulo }}</td>
+
+                        <td>{{ evaluacion.tipo }}</td>
+
+                        <td>{{ evaluacion.fecha }}</td>
+
+                    </tr>
+
+                {% else %}
+
+                    <tr>
+                        <td colspan="5">
+                            No hay evaluaciones registradas.
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+{% endblock %}

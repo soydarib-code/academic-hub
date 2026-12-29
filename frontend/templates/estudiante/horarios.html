@@ -1,0 +1,83 @@
+{% extends "base_estudiante.html" %}
+
+{% block titulo %}
+    Horarios | Academic Hub
+{% endblock %}
+
+{% block contenido %}
+
+    <h1>Mis horarios</h1>
+
+    <form method="GET" class="filtro">
+
+        <label for="anio">Ciclo lectivo</label>
+
+        <select name="anio" id="anio">
+
+            {% for ciclo in [2024, 2025, 2026] %}
+
+                <option value="{{ ciclo }}"
+                    {% if ciclo == anio %}selected{% endif %}>
+
+                    {{ ciclo }}
+
+                </option>
+
+            {% endfor %}
+
+        </select>
+
+        <button type="submit">Consultar</button>
+
+    </form>
+
+    <div class="tabla-responsive">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Día</th>
+                    <th>Materia</th>
+                    <th>Profesor</th>
+                    <th>Inicio</th>
+                    <th>Fin</th>
+                    <th>Aula</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for horario in horarios %}
+
+                    <tr>
+                        <td>{{ horario.dia }}</td>
+                        <td>{{ horario.materia }}</td>
+                        <td>
+                            {{ horario.profesor }}
+                            {{ horario.apellido }}
+                        </td>
+                        <td>{{ horario.hora_inicio }}</td>
+                        <td>{{ horario.hora_fin }}</td>
+                        <td>{{ horario.aula }}</td>
+                    </tr>
+
+                {% else %}
+
+                    <tr>
+                        <td colspan="6">
+                            No hay horarios disponibles.
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+{% endblock %}

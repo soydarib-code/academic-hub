@@ -1,0 +1,178 @@
+{% extends "base_administrador.html" %}
+
+{% block titulo %}
+
+    {% if modo == "crear" %}
+
+        Nuevo registro
+
+    {% else %}
+
+        Editar registro
+
+    {% endif %}
+
+    | Academic Hub
+
+{% endblock %}
+
+{% block contenido %}
+
+    <a class="enlace-volver"
+       href="{{ url_for('admin.registros',
+       seccion=seccion) }}">
+
+        ← Volver a {{ titulo | lower }}
+
+    </a>
+
+    {% if modo == "crear" %}
+
+        <h1>Nuevo registro</h1>
+
+    {% else %}
+
+        <h1>Editar registro</h1>
+
+    {% endif %}
+
+    <p>{{ titulo }} · Gestión académica</p>
+
+    <form method="POST" class="formulario-dashboard">
+
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        {% for campo in campos %}
+
+            {% set valor = datos.get(campo.nombre) %}
+
+            {% set bloqueado = campo.nombre in campos_bloqueados %}
+
+            <div class="campo">
+
+                <label for="{{ campo.nombre }}">
+
+                    {{ campo.etiqueta }}
+
+                    {% if campo.requerido %}
+
+                        <span class="campo-obligatorio">*</span>
+
+                    {% endif %}
+
+                </label>
+
+                {% if campo.tipo == "textarea" %}
+
+                    <textarea
+                        name="{{ campo.nombre }}"
+                        id="{{ campo.nombre }}"
+                        {% if campo.requerido %}required{% endif %}
+                        {% if bloqueado %}readonly{% endif %}
+                    >{{ valor if valor is not none else "" }}</textarea>
+
+                {% elif campo.tipo == "select" %}
+
+                    {% if bloqueado %}
+
+                        <input type="hidden"
+                               name="{{ campo.nombre }}"
+                               value="{{ valor }}">
+
+                    {% endif %}
+
+                    <select
+                        name="{{ campo.nombre }}"
+                        id="{{ campo.nombre }}"
+                        {% if campo.requerido %}required{% endif %}
+                        {% if bloqueado %}disabled{% endif %}>
+
+                        <option value="">
+
+                            Seleccionar {{ campo.etiqueta | lower }}
+
+                        </option>
+
+                        {% for opcion in campo.opciones %}
+
+                            <option value="{{ opcion.valor }}"
+
+                                {% if valor | string == opcion.valor | string %}
+
+                                    selected
+
+                                {% endif %}>
+
+                                {{ opcion.etiqueta }}
+
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                {% else %}
+
+                    <input
+                        type="{{ campo.tipo }}"
+                        name="{{ campo.nombre }}"
+                        id="{{ campo.nombre }}"
+                        value="{{ valor if valor is not none else '' }}"
+                        {% if campo.requerido %}required{% endif %}
+                        {% if bloqueado %}readonly{% endif %}
+                    >
+
+                {% endif %}
+
+                {% if bloqueado %}
+
+                    <small class="ayuda-campo">
+
+                        Este campo está protegido para conservar
+                        el historial académico.
+
+                    </small>
+
+                {% endif %}
+
+            </div>
+
+        {% endfor %}
+
+        <p class="ayuda-campo">
+
+            Los campos marcados con * son obligatorios.
+
+        </p>
+
+        <div class="acciones-formulario">
+
+            <button type="submit">
+
+                {% if modo == "crear" %}
+
+                    Crear registro
+
+                {% else %}
+
+                    Guardar cambios
+
+                {% endif %}
+
+            </button>
+
+            <a class="boton-secundario"
+               href="{{ url_for('admin.registros',
+               seccion=seccion) }}">
+
+                Cancelar
+
+            </a>
+
+        </div>
+
+    </form>
+
+{% endblock %}

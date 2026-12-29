@@ -1,0 +1,1531 @@
+/* =========================================
+   ESTILOS GENERALES DE ACCESO
+   ========================================= */
+
+* {
+
+    margin: 0;
+
+    padding: 0;
+
+    box-sizing: border-box;
+
+}
+
+html {
+
+    scroll-behavior: smooth;
+
+}
+
+.pagina-acceso {
+
+    font-family: var(--font-primary);
+
+    background-color: var(--misty-rose);
+
+    color: var(--text);
+
+    min-height: 100vh;
+
+    --icon-fill: var(--misty-rose);
+
+}
+
+.pagina-acceso img {
+
+    display: block;
+
+    max-width: 100%;
+
+}
+
+.pagina-acceso a {
+
+    text-decoration: none;
+
+}
+
+.pagina-acceso .icono-ui {
+
+    width: 26px;
+
+    height: 26px;
+
+    flex-shrink: 0;
+
+}
+
+.contenedor-acceso {
+
+    width: min(1200px, 92%);
+
+    margin: 0 auto;
+
+}
+
+
+/* =========================================
+   HEADER
+   ========================================= */
+
+.header-acceso {
+
+    background-color: var(--misty-rose);
+
+    padding: 20px 0;
+
+    border-bottom: 1px solid var(--border-soft);
+
+}
+
+.encabezado-acceso {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 25px;
+
+}
+
+.marca-acceso {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    color: var(--burgundy);
+
+}
+
+.marca-acceso img {
+
+    width: 52px;
+
+    height: 52px;
+
+    transition: transform var(--transition);
+
+}
+
+.marca-acceso:hover img {
+
+    transform: rotate(-7deg) scale(1.05);
+
+}
+
+.marca-acceso strong {
+
+    display: block;
+
+    font-size: 23px;
+
+    letter-spacing: -0.6px;
+
+}
+
+.marca-acceso span {
+
+    display: block;
+
+    font-size: 11px;
+
+    margin-top: 4px;
+
+}
+
+.header-acceso nav {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 28px;
+
+}
+
+.enlace-header {
+
+    color: var(--burgundy);
+
+    font-size: 14px;
+
+    font-weight: 650;
+
+    position: relative;
+
+}
+
+.enlace-header::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 0;
+
+    height: 2px;
+
+    bottom: -7px;
+
+    left: 0;
+
+    background-color: var(--burgundy);
+
+    transition: width var(--transition);
+
+}
+
+.enlace-header:hover::after {
+
+    width: 100%;
+
+}
+
+
+/* =========================================
+   BOTONES
+   ========================================= */
+
+.boton-acceso {
+
+    display: inline-flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 15px 23px;
+
+    border: none;
+
+    border-radius: var(--radius-sm);
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    background-color: var(--lapis-lazuli);
+
+    color: var(--white);
+
+    cursor: pointer;
+
+    transition:
+        transform var(--transition),
+        background-color var(--transition),
+        box-shadow var(--transition);
+
+}
+
+.boton-acceso:hover {
+
+    background-color: var(--burgundy);
+
+    transform: translateY(-3px);
+
+    box-shadow: var(--shadow-hover);
+
+}
+
+.boton-acceso .icono-ui {
+
+    width: 17px;
+
+    height: 17px;
+
+}
+
+.boton-acceso-secundario {
+
+    display: inline-flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: 15px 23px;
+
+    border: 1px solid var(--burgundy);
+
+    border-radius: var(--radius-sm);
+
+    color: var(--burgundy);
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    transition: var(--transition);
+
+}
+
+.boton-acceso-secundario:hover {
+
+    background-color: var(--cherry-blossom);
+
+    transform: translateY(-3px);
+
+}
+
+
+/* =========================================
+   HERO
+   ========================================= */
+
+.hero-acceso {
+
+    overflow: hidden;
+
+    padding: 85px 0;
+
+}
+
+.hero-contenido {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    align-items: center;
+
+    gap: 55px;
+
+}
+
+.etiqueta-acceso {
+
+    display: inline-block;
+
+    background-color: var(--cherry-blossom);
+
+    color: var(--burgundy);
+
+    font-size: 11px;
+
+    font-weight: 750;
+
+    text-transform: uppercase;
+
+    letter-spacing: 1px;
+
+    padding: 8px 13px;
+
+    border-radius: 30px;
+
+}
+
+.hero-texto h1 {
+
+    font-size: clamp(52px, 7vw, 100px);
+
+    line-height: 0.98;
+
+    letter-spacing: -4px;
+
+    color: var(--burgundy);
+
+    margin: 25px 0;
+
+    font-weight: 800;
+
+}
+
+.hero-texto h1 span {
+
+    color: var(--lapis-lazuli);
+
+}
+
+.hero-texto p {
+
+    font-size: 17px;
+
+    line-height: 1.8;
+
+    color: var(--text-secondary);
+
+    max-width: 520px;
+
+}
+
+.hero-acciones {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    margin-top: 30px;
+
+}
+
+
+/* =========================================
+   ILUSTRACIONES EDUCATIVAS
+   ========================================= */
+
+.hero-ilustraciones {
+
+    position: relative;
+
+    width: 100%;
+
+    max-width: 540px;
+
+    aspect-ratio: 1;
+
+    margin: 0 auto;
+
+    border-radius: 50%;
+
+    background-color: var(--silver-lake);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+}
+
+.ilustracion-central {
+
+    width: 55%;
+
+    aspect-ratio: 1;
+
+    background-color: var(--misty-rose);
+
+    border-radius: 50%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 30px;
+
+    box-shadow: 0 15px 40px rgba(61, 93, 145, 0.3);
+
+    transition: transform var(--transition);
+
+}
+
+.ilustracion-central:hover {
+
+    transform: rotate(-5deg) scale(1.05);
+
+}
+
+.ilustracion-flotante {
+
+    position: absolute;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 21%;
+
+    aspect-ratio: 1;
+
+    background-color: var(--cherry-blossom);
+
+    border-radius: 24%;
+
+    color: var(--burgundy);
+
+    border: 2px solid var(--burgundy);
+
+    box-shadow: 5px 5px 0 var(--burgundy);
+
+    animation: flotar 4s ease-in-out infinite;
+
+}
+
+.hero-ilustraciones .ilustracion-flotante .icono-ui {
+
+    width: 62%;
+
+    height: 62%;
+
+}
+
+.flotante-1 {
+
+    top: 3%;
+
+    left: 14%;
+
+}
+
+.flotante-2 {
+
+    top: 3%;
+
+    right: 12%;
+
+    animation-delay: 0.4s;
+
+}
+
+.flotante-3 {
+
+    top: 40%;
+
+    left: -3%;
+
+    animation-delay: 0.8s;
+
+}
+
+.flotante-4 {
+
+    top: 40%;
+
+    right: -3%;
+
+    animation-delay: 1.2s;
+
+}
+
+.flotante-5 {
+
+    bottom: 3%;
+
+    left: 13%;
+
+    animation-delay: 1.6s;
+
+}
+
+.flotante-6 {
+
+    bottom: 3%;
+
+    right: 12%;
+
+    animation-delay: 2s;
+
+}
+
+@keyframes flotar {
+
+    0%, 100% {
+
+        transform: translateY(0) rotate(-4deg);
+
+    }
+
+    50% {
+
+        transform: translateY(-10px) rotate(3deg);
+
+    }
+
+}
+
+
+/* =========================================
+   SECCIONES
+   ========================================= */
+
+.seccion-presentacion {
+
+    background-color: var(--background-soft);
+
+    padding: 85px 0;
+
+}
+
+.seccion-portales {
+
+    background-color: var(--misty-rose);
+
+    padding: 85px 0;
+
+}
+
+.titulo-seccion-acceso {
+
+    text-align: center;
+
+    margin: 0 auto 40px;
+
+    max-width: 750px;
+
+}
+
+.titulo-seccion-acceso h2 {
+
+    color: var(--burgundy);
+
+    font-size: clamp(28px, 4vw, 42px);
+
+    margin: 18px 0;
+
+    letter-spacing: -1px;
+
+}
+
+.titulo-seccion-acceso p {
+
+    color: var(--text-secondary);
+
+    line-height: 1.7;
+
+    font-size: 15px;
+
+}
+
+.grilla-presentacion {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 25px;
+
+}
+
+.tarjeta-presentacion,
+.tarjeta-portal-acceso {
+
+    background-color: var(--white);
+
+    padding: 30px;
+
+    border: 1px solid var(--border-soft);
+
+    border-radius: var(--radius-lg);
+
+    transition: transform var(--transition),
+                box-shadow var(--transition);
+
+}
+
+.tarjeta-presentacion:hover,
+.tarjeta-portal-acceso:hover {
+
+    transform: translateY(-7px);
+
+    box-shadow: var(--shadow-hover);
+
+}
+
+.tarjeta-presentacion .icono-ui,
+.tarjeta-portal-acceso > .icono-ui {
+
+    color: var(--burgundy);
+
+    width: 68px;
+
+    height: 68px;
+
+    padding: 10px;
+
+    background-color: var(--misty-rose);
+
+    border-radius: 15px;
+
+    margin-bottom: 20px;
+
+}
+
+.tarjeta-presentacion h3,
+.tarjeta-portal-acceso h3 {
+
+    color: var(--burgundy);
+
+    font-size: 21px;
+
+    margin-bottom: 12px;
+
+}
+
+.tarjeta-presentacion p,
+.tarjeta-portal-acceso p {
+
+    color: var(--text-secondary);
+
+    line-height: 1.7;
+
+    font-size: 14px;
+
+}
+
+.tarjeta-portal-acceso {
+
+    display: flex;
+
+    flex-direction: column;
+
+}
+
+.tarjeta-portal-acceso a {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    color: var(--lapis-lazuli);
+
+    border-top: 1px solid var(--border-soft);
+
+    padding-top: 20px;
+
+    margin-top: auto;
+
+    font-weight: 700;
+
+    font-size: 14px;
+
+    transition: color var(--transition);
+
+}
+
+.tarjeta-portal-acceso p {
+
+    margin-bottom: 25px;
+
+}
+
+.tarjeta-portal-acceso a:hover {
+
+    color: var(--burgundy);
+
+}
+
+
+/* =========================================
+   FOOTER
+   ========================================= */
+
+.footer-acceso {
+
+    background-color: var(--burgundy);
+
+    color: var(--white);
+
+    padding: 35px 0;
+
+}
+
+.footer-acceso .contenedor-acceso {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 20px;
+
+}
+
+.marca-footer {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+}
+
+.marca-footer img {
+
+    width: 50px;
+
+    padding: 6px;
+
+    border-radius: 10px;
+
+    background-color: var(--misty-rose);
+
+}
+
+.footer-acceso p {
+
+    color: var(--cherry-blossom);
+
+    font-size: 12px;
+
+    line-height: 1.7;
+
+}
+
+
+/* =========================================
+   LOGIN - DISTRIBUCION
+   ========================================= */
+
+.login-layout {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    min-height: 100dvh;
+
+}
+
+.login-ilustracion {
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: space-between;
+
+    gap: 40px;
+
+    background-color: var(--burgundy);
+
+    color: var(--white);
+
+    padding: 45px;
+
+    position: relative;
+
+    overflow: hidden;
+
+}
+
+.login-ilustracion .marca-acceso {
+
+    color: var(--white);
+
+}
+
+.login-ilustracion .marca-acceso img {
+
+    background-color: var(--misty-rose);
+
+    border-radius: 12px;
+
+    padding: 7px;
+
+}
+
+.login-ilustracion .marca-acceso span {
+
+    color: var(--cherry-blossom);
+
+}
+
+.login-mensaje {
+
+    max-width: 600px;
+
+    margin: 0 auto;
+
+}
+
+.login-iconos {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 17px;
+
+    max-width: 320px;
+
+    margin-bottom: 35px;
+
+}
+
+.login-iconos .icono-ui {
+
+    width: 100%;
+
+    height: auto;
+
+    aspect-ratio: 1;
+
+    padding: 15px;
+
+    color: var(--burgundy);
+
+    background-color: var(--cherry-blossom);
+
+    border-radius: 18px;
+
+    transition: transform var(--transition),
+                background-color var(--transition);
+
+}
+
+.login-iconos .icono-ui:nth-child(even) {
+
+    background-color: var(--misty-rose);
+
+}
+
+.login-iconos .icono-ui:hover {
+
+    transform: rotate(-7deg) translateY(-4px);
+
+    background-color: var(--white);
+
+}
+
+.login-mensaje h1 {
+
+    font-size: clamp(36px, 5vw, 65px);
+
+    line-height: 1.08;
+
+    letter-spacing: -2px;
+
+    margin-bottom: 25px;
+
+}
+
+.login-mensaje h1 span {
+
+    color: var(--cherry-blossom);
+
+}
+
+.login-mensaje p {
+
+    color: var(--misty-rose);
+
+    font-size: 15px;
+
+    line-height: 1.8;
+
+}
+
+.login-pie {
+
+    font-size: 12px;
+
+    color: var(--cherry-blossom);
+
+}
+
+
+/* =========================================
+   LOGIN - FORMULARIO
+   ========================================= */
+
+.login-formulario-panel {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: 45px;
+
+    background-color: var(--misty-rose);
+
+}
+
+.login-contenedor {
+
+    width: 100%;
+
+    max-width: 440px;
+
+}
+
+.volver-inicio {
+
+    display: inline-block;
+
+    font-size: 13px;
+
+    font-weight: 650;
+
+    color: var(--burgundy);
+
+    margin-bottom: 30px;
+
+}
+
+.volver-inicio:hover {
+
+    text-decoration: underline;
+
+}
+
+.login-logo {
+
+    width: 85px;
+
+    margin-bottom: 22px;
+
+}
+
+.login-contenedor h2 {
+
+    font-size: 38px;
+
+    letter-spacing: -1.2px;
+
+    color: var(--burgundy);
+
+    margin: 15px 0 10px;
+
+}
+
+.login-descripcion {
+
+    color: var(--text-secondary);
+
+    font-size: 14px;
+
+    line-height: 1.7;
+
+    margin-bottom: 30px;
+
+}
+
+.formulario-login {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 22px;
+
+}
+
+.campo-acceso {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+    min-width: 0;
+
+}
+
+.campo-acceso label {
+
+    color: var(--burgundy);
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+}
+
+.campo-acceso input {
+
+    width: 100%;
+
+    min-width: 0;
+
+    padding: 16px;
+
+    background-color: var(--white);
+
+    border: 1px solid var(--border-soft);
+
+    border-radius: 10px;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    color: var(--text);
+
+    transition: box-shadow var(--transition),
+                border-color var(--transition);
+
+}
+
+.campo-acceso input:focus {
+
+    outline: none;
+
+    border-color: var(--lapis-lazuli);
+
+    box-shadow: 0 0 0 4px rgba(90, 134, 203, 0.18);
+
+}
+
+.contrasena-login {
+
+    display: flex;
+
+    gap: 7px;
+
+}
+
+.contrasena-login input {
+
+    flex: 1;
+
+}
+
+.contrasena-login button {
+
+    flex-shrink: 0;
+
+    background-color: var(--cherry-blossom);
+
+    color: var(--burgundy);
+
+    padding: 0 12px;
+
+    font-family: inherit;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    border: none;
+
+    border-radius: var(--radius-sm);
+
+    cursor: pointer;
+
+    transition: var(--transition);
+
+}
+
+.contrasena-login button:hover {
+
+    background-color: var(--burgundy);
+
+    color: var(--white);
+
+}
+
+.boton-login {
+
+    width: 100%;
+
+    margin-top: 5px;
+
+    padding: 17px;
+
+}
+
+.ayuda-login {
+
+    border-top: 1px solid var(--border-soft);
+
+    padding-top: 22px;
+
+    margin-top: 28px;
+
+}
+
+.ayuda-login p {
+
+    color: var(--burgundy);
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    margin-bottom: 8px;
+
+}
+
+.ayuda-login span {
+
+    color: var(--text-secondary);
+
+    font-size: 12px;
+
+    line-height: 1.6;
+
+}
+
+
+/* =========================================
+   ALERTAS DE LOGIN
+   ========================================= */
+
+.alerta-login {
+
+    background-color: var(--white);
+
+    color: var(--lapis-lazuli);
+
+    border-left: 4px solid var(--lapis-lazuli);
+
+    border-radius: 8px;
+
+    padding: 15px;
+
+    font-size: 13px;
+
+    margin-bottom: 20px;
+
+}
+
+.alerta-error {
+
+    color: var(--error);
+
+    background-color: var(--error-bg);
+
+    border-left-color: var(--error);
+
+}
+
+.alerta-success {
+
+    color: var(--success);
+
+    background-color: var(--success-bg);
+
+    border-left-color: var(--success);
+
+}
+
+
+/* =========================================
+   RESPONSIVE TABLET
+   ========================================= */
+
+@media (max-width: 1000px) {
+
+    .hero-contenido {
+
+        gap: 30px;
+
+    }
+
+    .hero-texto h1 {
+
+        letter-spacing: -2px;
+
+    }
+
+    .header-acceso nav {
+
+        gap: 18px;
+
+    }
+
+    .grilla-presentacion {
+
+        gap: 15px;
+
+    }
+
+    .tarjeta-presentacion,
+
+    .tarjeta-portal-acceso {
+
+        padding: 22px;
+
+    }
+
+    .login-ilustracion,
+
+    .login-formulario-panel {
+
+        padding: 30px;
+
+    }
+
+}
+
+
+/* =========================================
+   RESPONSIVE MOBILE
+   ========================================= */
+
+@media (max-width: 768px) {
+
+    .header-acceso {
+
+        padding: 15px 0;
+
+    }
+
+    .marca-acceso img {
+
+        width: 42px;
+
+        height: 42px;
+
+    }
+
+    .marca-acceso strong {
+
+        font-size: 18px;
+
+    }
+
+    .marca-acceso span {
+
+        font-size: 10px;
+
+    }
+
+    .header-acceso .enlace-header {
+
+        display: none;
+
+    }
+
+    .header-acceso .boton-acceso {
+
+        font-size: 12px;
+
+        padding: 12px 15px;
+
+    }
+
+    .hero-acceso {
+
+        padding: 45px 0;
+
+    }
+
+    .hero-contenido {
+
+        grid-template-columns: 1fr;
+
+        text-align: center;
+
+        gap: 45px;
+
+    }
+
+    .hero-texto h1 {
+
+        font-size: clamp(48px, 12vw, 76px);
+
+    }
+
+    .hero-texto p {
+
+        font-size: 15px;
+
+        margin: 0 auto;
+
+    }
+
+    .hero-acciones {
+
+        justify-content: center;
+
+    }
+
+    .hero-ilustraciones {
+
+        width: 87%;
+
+        max-width: 400px;
+
+    }
+
+    .seccion-presentacion,
+
+    .seccion-portales {
+
+        padding: 50px 0;
+
+    }
+
+    .grilla-presentacion {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .tarjeta-presentacion,
+
+    .tarjeta-portal-acceso {
+
+        padding: 25px;
+
+    }
+
+    .footer-acceso .contenedor-acceso {
+
+        flex-direction: column;
+
+        text-align: center;
+
+    }
+
+
+    /* Login mobile */
+
+    .login-layout {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .login-ilustracion {
+
+        padding: 25px 20px;
+
+        gap: 20px;
+
+    }
+
+    .login-iconos {
+
+        display: flex;
+
+        gap: 10px;
+
+        max-width: none;
+
+        margin-bottom: 18px;
+
+    }
+
+    .login-iconos .icono-ui {
+
+        width: 44px;
+
+        height: 44px;
+
+        padding: 7px;
+
+        border-radius: 10px;
+
+    }
+
+    .login-mensaje {
+
+        margin: 0;
+
+    }
+
+    .login-mensaje h1 {
+
+        font-size: 30px;
+
+        letter-spacing: -1px;
+
+        margin-bottom: 12px;
+
+    }
+
+    .login-mensaje p {
+
+        font-size: 13px;
+
+    }
+
+    .login-pie {
+
+        display: none;
+
+    }
+
+    .login-formulario-panel {
+
+        padding: 35px 22px;
+
+    }
+
+    .login-contenedor h2 {
+
+        font-size: 32px;
+
+    }
+
+    .login-logo {
+
+        width: 65px;
+
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .marca-acceso {
+
+        gap: 7px;
+
+    }
+
+    .marca-acceso strong {
+
+        font-size: 16px;
+
+    }
+
+    .hero-acciones {
+
+        flex-direction: column;
+
+    }
+
+    .login-iconos {
+
+        gap: 5px;
+
+    }
+
+    .login-iconos .icono-ui {
+
+        width: 38px;
+
+        height: 38px;
+
+    }
+
+}
+
+
+/* =========================================
+   ACCESIBILIDAD
+   ========================================= */
+
+.pagina-acceso a:focus-visible,
+
+.pagina-acceso button:focus-visible {
+
+    outline: 3px solid var(--silver-lake);
+
+    outline-offset: 4px;
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+
+        scroll-behavior: auto;
+
+    }
+
+    .pagina-acceso * {
+
+        animation: none !important;
+
+        transition: none !important;
+
+    }
+
+}

@@ -1,0 +1,68 @@
+{% extends "base_profesor.html" %}
+
+{% block titulo %}
+    Mis cursos | Academic Hub
+{% endblock %}
+
+{% block contenido %}
+
+    <h1>Mis cursos</h1>
+
+    <form method="GET" class="filtro">
+
+        <label for="anio">Ciclo lectivo</label>
+
+        <select name="anio" id="anio">
+
+            {% for ciclo in [2024, 2025, 2026] %}
+
+                <option value="{{ ciclo }}"
+                    {% if ciclo == anio %}selected{% endif %}>
+                    {{ ciclo }}
+                </option>
+
+            {% endfor %}
+
+        </select>
+
+        <button type="submit">Consultar</button>
+
+    </form>
+
+    <section class="tarjetas-dashboard">
+
+        {% for asignacion in asignaciones %}
+
+            <article class="tarjeta">
+
+                <h2>{{ asignacion.materia }}</h2>
+
+                <p>
+                    Curso: {{ asignacion.curso }}°
+                    {{ asignacion.division }}
+                </p>
+
+                <p>
+                    {{ asignacion.especialidad or "General" }}
+                </p>
+
+                <a class="boton"
+                   href="{{ url_for('profesor_alumnos',
+                   anio=anio,
+                   id_asignacion=asignacion.id_asignacion) }}">
+
+                    Ver estudiantes
+
+                </a>
+
+            </article>
+
+        {% else %}
+
+            <p>No hay cursos asignados en este ciclo lectivo.</p>
+
+        {% endfor %}
+
+    </section>
+
+{% endblock %}

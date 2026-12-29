@@ -1,0 +1,465 @@
+{% extends plantilla_base %}
+
+{% block titulo %}
+    Mi perfil | Academic Hub
+{% endblock %}
+
+{% block contenido %}
+
+    <h1>Mi perfil</h1>
+
+    <p>
+        Consultá tu información personal,
+        académica y la configuración de tu cuenta.
+    </p>
+
+
+    <!-- MENSAJES DE RESULTADO -->
+
+    {% if rol != "Administrador" %}
+
+        {% for categoria, mensaje in get_flashed_messages(with_categories=true) %}
+
+            <div class="mensaje-resultado mensaje-{{ categoria }}"
+                 role="status">
+
+                {{ mensaje }}
+
+            </div>
+
+        {% endfor %}
+
+    {% endif %}
+
+
+    <!-- INFORMACION DEL USUARIO -->
+
+    <section class="tarjeta tarjeta-perfil">
+
+        <div class="encabezado-perfil">
+
+            <div class="avatar-perfil"
+                 aria-hidden="true">
+
+                {{ perfil.iniciales }}
+
+            </div>
+
+            <div class="identidad-perfil">
+
+                <h2>
+                    {{ perfil.nombre }}
+                    {{ perfil.apellido }}
+                </h2>
+
+                <span class="rol-perfil">
+
+                    {{ perfil.rol }}
+
+                </span>
+
+                <span class="cuenta-activa">
+
+                    Cuenta activa
+
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="datos-perfil">
+
+            <div class="dato-perfil">
+
+                <span>Nombre</span>
+
+                <strong>{{ perfil.nombre }}</strong>
+
+            </div>
+
+            <div class="dato-perfil">
+
+                <span>Apellido</span>
+
+                <strong>
+                    {{ perfil.apellido or "-" }}
+                </strong>
+
+            </div>
+
+            <div class="dato-perfil">
+
+                <span>Correo de acceso</span>
+
+                <strong>{{ perfil.correo }}</strong>
+
+            </div>
+
+            <div class="dato-perfil">
+
+                <span>Correo personal</span>
+
+                <strong>{{ perfil.correo_personal }}</strong>
+
+            </div>
+
+            <div class="dato-perfil">
+
+                <span>Tipo de usuario</span>
+
+                <strong>{{ perfil.rol }}</strong>
+
+            </div>
+
+            {% if rol == "Estudiante" %}
+
+                <div class="dato-perfil">
+
+                    <span>Fecha de nacimiento</span>
+
+                    <strong>
+
+                        {% if perfil.fecha_nacimiento %}
+
+                            {{ perfil.fecha_nacimiento.strftime(
+                                '%d/%m/%Y'
+                            ) }}
+
+                        {% else %}
+
+                            -
+
+                        {% endif %}
+
+                    </strong>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+        <p class="aviso-perfil">
+
+            Si necesitás modificar tus datos personales,
+            comunicate con la administración de la institución.
+
+        </p>
+
+    </section>
+
+
+    <!-- INFORMACION ACADEMICA DEL ESTUDIANTE -->
+
+    {% if rol == "Estudiante" %}
+
+        <section class="seccion-perfil">
+
+            <h2>Mi información académica</h2>
+
+            <div class="tarjetas-dashboard">
+
+                {% for inscripcion in inscripciones %}
+
+                    <article class="tarjeta tarjeta-inscripcion">
+
+                        <span class="ciclo-perfil">
+
+                            Ciclo lectivo {{ inscripcion.ciclo }}
+
+                        </span>
+
+                        <h2>
+
+                            {{ inscripcion.curso }}°
+                            {{ inscripcion.division }}
+
+                        </h2>
+
+                        <p>
+
+                            <strong>Especialidad:</strong>
+
+                            {{ inscripcion.especialidad }}
+
+                        </p>
+
+                        <p>
+
+                            <strong>Estado:</strong>
+
+                            {{ inscripcion.estado }}
+
+                        </p>
+
+                        <p>
+
+                            <strong>Fecha de inscripción:</strong>
+
+                            {{ inscripcion.fecha_inscripcion }}
+
+                        </p>
+
+                    </article>
+
+                {% else %}
+
+                    <p>No hay inscripciones registradas.</p>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+    {% endif %}
+
+
+    <!-- INFORMACION ACADEMICA DEL PROFESOR -->
+
+    {% if rol == "Profesor" %}
+
+        <section class="seccion-perfil">
+
+            <h2>Mis asignaciones académicas</h2>
+
+            <div class="tarjetas-dashboard">
+
+                {% for asignacion in asignaciones %}
+
+                    <article class="tarjeta tarjeta-inscripcion">
+
+                        <span class="ciclo-perfil">
+
+                            Ciclo lectivo {{ asignacion.ciclo }}
+
+                        </span>
+
+                        <h2>{{ asignacion.materia }}</h2>
+
+                        <p>
+
+                            <strong>Curso:</strong>
+
+                            {{ asignacion.curso }}°
+                            {{ asignacion.division }}
+
+                        </p>
+
+                        <p>
+
+                            <strong>Especialidad:</strong>
+
+                            {{ asignacion.especialidad }}
+
+                        </p>
+
+                    </article>
+
+                {% else %}
+
+                    <p>No hay asignaciones registradas.</p>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+    {% endif %}
+
+
+    <!-- CONFIGURACION DE SEGURIDAD -->
+
+    <section class="seccion-perfil">
+
+        <h2>Seguridad de la cuenta</h2>
+
+        <form method="POST"
+              action="{{ url_for(endpoint) }}"
+              class="formulario-dashboard formulario-perfil"
+              id="formularioContrasena">
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <h3>Cambiar contraseña</h3>
+
+            <p>
+
+                Para actualizar tu contraseña,
+                primero debemos comprobar tu identidad.
+
+            </p>
+
+
+            <!-- CONTRASENA ACTUAL -->
+
+            <div class="campo">
+
+                <label for="contrasena_actual">
+
+                    Contraseña actual
+
+                </label>
+
+                <div class="campo-contrasena">
+
+                    <input type="password"
+                           name="contrasena_actual"
+                           id="contrasena_actual"
+                           autocomplete="current-password"
+                           maxlength="1024"
+                           required>
+
+                    <button type="button"
+                            class="mostrar-contrasena"
+                            data-campo="contrasena_actual"
+                            aria-controls="contrasena_actual"
+                            aria-pressed="false">
+
+                        Mostrar
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- NUEVA CONTRASENA -->
+
+            <div class="campo">
+
+                <label for="contrasena_nueva">
+
+                    Nueva contraseña
+
+                </label>
+
+                <div class="campo-contrasena">
+
+                    <input type="password"
+                           name="contrasena_nueva"
+                           id="contrasena_nueva"
+                           autocomplete="new-password"
+                           minlength="12"
+                           maxlength="128"
+                           required>
+
+                    <button type="button"
+                            class="mostrar-contrasena"
+                            data-campo="contrasena_nueva"
+                            aria-controls="contrasena_nueva"
+                            aria-pressed="false">
+
+                        Mostrar
+
+                    </button>
+
+                </div>
+
+                <div class="indicador-contrasena">
+
+                    <div id="barraContrasena"
+                         class="barra-contrasena"></div>
+
+                </div>
+
+                <p id="textoContrasena"
+                   class="texto-contrasena"
+                   aria-live="polite">
+
+                    Utilizá al menos 12 caracteres.
+
+                </p>
+
+            </div>
+
+
+            <!-- CONFIRMAR CONTRASENA -->
+
+            <div class="campo">
+
+                <label for="confirmar_contrasena">
+
+                    Confirmar nueva contraseña
+
+                </label>
+
+                <div class="campo-contrasena">
+
+                    <input type="password"
+                           name="confirmar_contrasena"
+                           id="confirmar_contrasena"
+                           autocomplete="new-password"
+                           minlength="12"
+                           maxlength="128"
+                           required>
+
+                    <button type="button"
+                            class="mostrar-contrasena"
+                            data-campo="confirmar_contrasena"
+                            aria-controls="confirmar_contrasena"
+                            aria-pressed="false">
+
+                        Mostrar
+
+                    </button>
+
+                </div>
+
+                <p id="coincidenciaContrasena"
+                   class="texto-contrasena"
+                   aria-live="polite"></p>
+
+            </div>
+
+
+            <!-- REQUISITOS -->
+
+            <div class="requisitos-contrasena">
+
+                <h3>Recomendaciones de seguridad</h3>
+
+                <ul>
+
+                    <li>Utilizá al menos 12 caracteres.</li>
+
+                    <li>Elegí una contraseña única para esta cuenta.</li>
+
+                    <li>Evitá utilizar tu nombre o fecha de nacimiento.</li>
+
+                    <li>No compartas tu contraseña con otras personas.</li>
+
+                </ul>
+
+            </div>
+
+
+            <button type="submit">
+
+                Actualizar contraseña
+
+            </button>
+
+            <small class="ayuda-campo">
+
+                Después de actualizar tu contraseña,
+                deberás volver a iniciar sesión.
+
+            </small>
+
+        </form>
+
+    </section>
+
+
+    <script defer
+            src="{{ url_for('static', filename='js/perfil.js') }}">
+    </script>
+
+{% endblock %}

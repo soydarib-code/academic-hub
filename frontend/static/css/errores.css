@@ -1,0 +1,186 @@
+/* =========================================
+   PAGINAS DE ERROR
+   ========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.pagina-error {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100dvh;
+    padding: 30px;
+    background-color: var(--misty-rose);
+    color: var(--burgundy);
+    font-family: var(--font-primary);
+}
+
+.contenedor-error {
+    width: 100%;
+    max-width: 650px;
+    text-align: center;
+}
+
+.marca-error {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 30px;
+    color: var(--burgundy);
+    font-size: 23px;
+    font-weight: 750;
+    text-decoration: none;
+}
+
+.marca-error img {
+    width: 45px;
+    height: 45px;
+}
+
+.tarjeta-error {
+    padding: 40px;
+    background-color: var(--white);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+}
+
+.ilustracion-error {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 110px;
+    height: 110px;
+    margin: 0 auto 20px;
+    background-color: var(--cherry-blossom);
+    color: var(--burgundy);
+    border-radius: 25px;
+    transform: rotate(-5deg);
+    --icon-fill: var(--misty-rose);
+    transition: transform 0.3s ease;
+}
+
+.ilustracion-error .icono-ui {
+    width: 70px;
+    height: 70px;
+}
+
+.ilustracion-error:hover {
+    transform: rotate(5deg) scale(1.06);
+}
+
+.codigo-error {
+    display: block;
+    color: var(--lapis-lazuli);
+    font-size: clamp(65px, 13vw, 110px);
+    font-weight: 800;
+    letter-spacing: -4px;
+}
+
+.tarjeta-error h1 {
+    margin: 12px 0 15px;
+    font-size: clamp(23px, 5vw, 32px);
+}
+
+.tarjeta-error p {
+    color: var(--text-secondary);
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.acciones-error {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.boton-error,
+.boton-error-secundario {
+    display: inline-block;
+    padding: 14px 20px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.boton-error {
+    color: var(--white);
+    background-color: var(--lapis-lazuli);
+}
+
+.boton-error:hover {
+    background-color: var(--burgundy);
+    transform: translateY(-3px);
+}
+
+.boton-error-secundario {
+    color: var(--burgundy);
+    border: 1px solid var(--burgundy);
+}
+
+.boton-error-secundario:hover {
+    background-color: var(--cherry-blossom);
+    transform: translateY(-3px);
+}
+
+.contenedor-error footer {
+    margin-top: 25px;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.pagina-error a:focus-visible {
+    outline: 3px solid var(--lapis-lazuli);
+    outline-offset: 4px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 576px) {
+
+    .pagina-error {
+        padding: 18px;
+    }
+
+    .tarjeta-error {
+        padding: 25px 18px;
+    }
+
+    .acciones-error {
+        flex-direction: column;
+    }
+
+    .boton-error,
+    .boton-error-secundario {
+        width: 100%;
+    }
+
+    .ilustracion-error {
+        width: 85px;
+        height: 85px;
+    }
+
+    .ilustracion-error .icono-ui {
+        width: 55px;
+        height: 55px;
+    }
+}
+
+/* ACCESIBILIDAD */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .pagina-error * {
+        transition: none;
+        animation: none;
+    }
+
+}

@@ -1,0 +1,240 @@
+{% extends "base_administrador.html" %}
+
+{% block titulo %}
+    Usuarios | Academic Hub
+{% endblock %}
+
+{% block contenido %}
+
+    <h1>Gestión de usuarios</h1>
+
+    <p>Administrá las cuentas de acceso al sistema.</p>
+
+    <form method="POST" class="formulario-dashboard">
+
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <h2>Crear usuario</h2>
+
+        <div class="campo">
+
+            <label for="correo">Correo electrónico</label>
+
+            <input type="email"
+                   name="correo"
+                   id="correo"
+                   required>
+
+        </div>
+
+        <div class="campo">
+
+            <label for="contrasena">Contraseña</label>
+
+            <input type="password"
+                   name="contrasena"
+                   id="contrasena"
+                   minlength="8"
+                   autocomplete="new-password"
+                   required>
+
+        </div>
+
+        <div class="campo">
+
+            <label for="rolUsuario">Rol del usuario</label>
+
+            <select name="rol" id="rolUsuario" required>
+
+                <option value="">Seleccionar rol</option>
+
+                <option value="Estudiante">
+                    Estudiante
+                </option>
+
+                <option value="Profesor">
+                    Profesor
+                </option>
+
+                <option value="Administrador">
+                    Administrador
+                </option>
+
+            </select>
+
+        </div>
+
+        <div class="campo campo-oculto"
+             id="campoEstudiante">
+
+            <label for="id_estudiante">
+                Seleccionar estudiante
+            </label>
+
+            <select name="id_estudiante"
+                    id="id_estudiante"
+                    disabled>
+
+                <option value="">Seleccionar estudiante</option>
+
+                {% for estudiante in estudiantes %}
+
+                    <option value="{{ estudiante.id_estudiante }}">
+
+                        {{ estudiante.apellido }},
+                        {{ estudiante.nombre }}
+
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+        <div class="campo campo-oculto"
+             id="campoProfesor">
+
+            <label for="id_profesor">
+                Seleccionar profesor
+            </label>
+
+            <select name="id_profesor"
+                    id="id_profesor"
+                    disabled>
+
+                <option value="">Seleccionar profesor</option>
+
+                {% for profesor in profesores %}
+
+                    <option value="{{ profesor.id_profesor }}">
+
+                        {{ profesor.apellido }},
+                        {{ profesor.nombre }}
+
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+        <button type="submit">
+            Crear usuario
+        </button>
+
+    </form>
+
+    <h2>Usuarios registrados</h2>
+
+    <div class="tabla-responsive">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>ID</th>
+                    <th>Correo</th>
+                    <th>Rol</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for usuario in usuarios %}
+
+                    <tr>
+
+                        <td>{{ usuario.id_usuario }}</td>
+
+                        <td>{{ usuario.correo }}</td>
+
+                        <td>{{ usuario.rol }}</td>
+
+                        <td>
+
+                            {% if usuario.activo %}
+
+                                <span class="aprobado">
+                                    Activo
+                                </span>
+
+                            {% else %}
+
+                                <span class="desaprobado">
+                                    Inactivo
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            {% if usuario.id_usuario != session.id_usuario %}
+
+                                <form class="formulario-accion"
+                                      method="POST"
+                                      action="{{ url_for('admin.estado_usuario',
+                                      id_usuario=usuario.id_usuario) }}">
+
+                                    <input type="hidden"
+                                           name="csrf_token"
+                                           value="{{ csrf_token() }}">
+
+                                    {% if usuario.activo %}
+
+                                        <button type="submit"
+                                                class="boton-desactivar">
+                                            Desactivar
+                                        </button>
+
+                                    {% else %}
+
+                                        <button type="submit"
+                                                class="boton-activar">
+                                            Activar
+                                        </button>
+
+                                    {% endif %}
+
+                                </form>
+
+                            {% else %}
+
+                                <span class="estado">
+                                    Mi cuenta
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                {% else %}
+
+                    <tr>
+
+                        <td colspan="5">
+                            No hay usuarios registrados.
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+{% endblock %}

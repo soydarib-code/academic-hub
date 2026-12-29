@@ -1,0 +1,76 @@
+{% extends "base_estudiante.html" %}
+
+{% block titulo %}
+    Calificaciones | Academic Hub
+{% endblock %}
+
+{% block contenido %}
+
+    <h1>Mis calificaciones</h1>
+
+    <p>Historial de calificaciones obtenidas.</p>
+
+    <div class="tabla-responsive">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Materia</th>
+                    <th>Evaluación</th>
+                    <th>Nota</th>
+                    <th>Fecha</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for nota in notas %}
+
+                    <tr>
+
+                        <td>{{ nota.materia }}</td>
+
+                        <td>{{ nota.evaluacion }}</td>
+
+                        <td>
+
+                            {% if nota.nota >= 7 %}
+
+                                <span class="aprobado">
+                                    {{ nota.nota }}
+                                </span>
+
+                            {% else %}
+
+                                <span class="desaprobado">
+                                    {{ nota.nota }}
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>{{ nota.fecha }}</td>
+
+                    </tr>
+
+                {% else %}
+
+                    <tr>
+                        <td colspan="4">
+                            No hay calificaciones registradas.
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+{% endblock %}

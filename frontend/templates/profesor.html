@@ -1,0 +1,129 @@
+{% extends "base_profesor.html" %}
+
+{% block titulo %}
+    Portal del profesor | Academic Hub
+{% endblock %}
+
+{% block contenido %}
+
+    <h1>
+
+        Bienvenido/a, {{ profesor.nombre }}
+        {{ profesor.apellido }}
+
+    </h1>
+
+    <p>Gestioná tus cursos y actividades académicas.</p>
+
+    <section class="tarjetas-dashboard">
+
+        <a class="tarjeta"
+           href="{{ url_for('profesor_cursos') }}">
+
+            <h2>Mis cursos</h2>
+
+            <p>Consultá tus materias y cursos asignados.</p>
+
+        </a>
+
+        <a class="tarjeta"
+           href="{{ url_for('profesor_alumnos') }}">
+
+            <h2>Mis estudiantes</h2>
+
+            <p>Consultá los alumnos de tus cursos.</p>
+
+        </a>
+
+        <a class="tarjeta"
+           href="{{ url_for('horarios.profesor') }}">
+
+            <h2>Mis horarios</h2>
+
+            <p>Consultá tus horarios y aulas de cursada.</p>
+
+        </a>
+
+        <a class="tarjeta"
+           href="{{ url_for('profesor_calificaciones') }}">
+
+            <h2>Calificaciones</h2>
+
+            <p>Consultá y modificá las notas registradas.</p>
+
+        </a>
+
+        <a class="tarjeta"
+           href="{{ url_for('profesor_cargar_nota') }}">
+
+            <h2>Cargar calificaciones</h2>
+
+            <p>Registrá nuevas notas de tus estudiantes.</p>
+
+        </a>
+
+        <a class="tarjeta"
+           href="{{ url_for('asistencia.registro') }}">
+
+            <h2>Asistencias</h2>
+
+            <p>Registrá y modificá las asistencias diarias.</p>
+
+        </a>
+
+        <a class="tarjeta"
+           href="{{ url_for('profesor_trabajos') }}">
+
+            <h2>Trabajos prácticos</h2>
+
+            <p>Publicá actividades para tus cursos.</p>
+
+        </a>
+
+        <a class="tarjeta"
+           href="{{ url_for('entregas.profesor') }}">
+
+            <h2>Gestionar entregas</h2>
+
+            <p>Consultá y revisá los trabajos entregados.</p>
+
+        </a>
+
+        <a class="tarjeta"
+           href="{{ url_for('profesor_evaluaciones') }}">
+
+            <h2>Evaluaciones</h2>
+
+            <p>Creá y consultá evaluaciones académicas.</p>
+
+        </a>
+
+    
+        <a class="tarjeta"
+           href="{{ url_for('estadisticas.profesor') }}">
+
+            <h2>Estadísticas</h2>
+
+            <p>
+                Consultá los indicadores
+                del rendimiento académico.
+            </p>
+
+        </a>
+
+    
+        <a class="tarjeta"
+           href="{{ url_for('perfiles.profesor') }}">
+
+            <h2>Mi perfil</h2>
+
+            <p>
+                Consultá tus datos personales
+                y configurá tu cuenta.
+            </p>
+
+        </a>
+
+    </section>
+
+{% endblock %}
